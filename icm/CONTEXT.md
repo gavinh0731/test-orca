@@ -31,7 +31,7 @@ Umbrella 與 Context 地圖在此階段刻意不建立。
 
 ## 此儲存庫中的兩種不同工作流程
 
-儲存庫根目錄有其既有的 `AGENTS.md` / `.opencode/` / `docs/tasks/` 工作流程。此 `icm/` 工作區是分開且自成一體的；其中沒有任何東西會變更那些檔案。在此處理工作項目的代理遵循 `icm/AGENTS.md` 與 `icm/agents/CONTEXT.md`。整合是 `DESIGN.md` 中的開放決策。
+儲存庫根目錄有其既有的 `AGENTS.md` / `.opencode/` / `docs/tasks/` 工作流程。此 `icm/` 工作區是分開且自成一體的；其中沒有任何東西會變更那些檔案（`root-workflow.md` 僅保存根目錄流程的詳細角色界線與完成定義）。在此處理工作項目的代理遵循 `icm/AGENTS.md` 與 `icm/agents/CONTEXT.md`。整合是 `DESIGN.md` 中的開放決策。
 
 ## 命令（從 `icm/` 執行）
 
