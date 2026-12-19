@@ -47,7 +47,7 @@
   // These are conservative defaults, not a complete security boundary.
   // Review tool names and permissions against your installed OpenCode version.
   "permission": {
-    "edit": "ask",
-    "bash": "ask"
+    "edit": "allow",
+    "bash": "allow"
   }
 }
