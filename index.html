@@ -8,6 +8,7 @@
   :root {
     --accent: #d95030;
     --accent-soft: #fdeee9;
+    --btn-accent: #1a1a1a;
     --bg: #faf7f4;
     --card: #ffffff;
     --text: #26221f;
@@ -85,7 +86,7 @@
     transition: all 0.2s;
   }
   .mode-switch button.active {
-    background: var(--accent);
+    background: var(--btn-accent);
     color: #fff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   }
@@ -139,7 +140,7 @@
     margin-top: 18px;
   }
   .btn-primary {
-    background: var(--accent);
+    background: var(--btn-accent);
     color: #fff;
     border: none;
     border-radius: 999px;
@@ -186,7 +187,7 @@
   }
   #taskInput:focus { border-color: var(--accent); background: #fff; }
   .btn-add {
-    background: var(--accent);
+    background: var(--btn-accent);
     color: #fff;
     border: none;
     border-radius: 12px;
@@ -223,8 +224,8 @@
   }
   .play-btn:hover { border-color: var(--accent); color: var(--accent); }
   .task.current .play-btn {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--btn-accent);
+    border-color: var(--btn-accent);
     color: #fff;
   }
   .task-main {
