@@ -1,17 +1,14 @@
-# Architecture checklist
+# 架構檢查清單
 
-Used by Architect at stage 01 and by the owner at `G1-ARCHITECTURE`. Short and concrete.
+供架構師在階段 01 以及擁有者在 `G1-ARCHITECTURE` 使用。簡短且具體。
 
-- [ ] Requirement and every `AC-n` are addressed or explicitly marked unresolved.
-- [ ] Existing behavior cites real `index.html:NN` lines; no invented components.
-- [ ] `system-map/CHANGE-IMPACT.md` was consulted; every affected component card,
-      interface and dependency is named.
-- [ ] Data/storage compatibility is addressed when `localStorage` or task shape changes.
-- [ ] Unknowns are labelled `UNKNOWN` or `NEEDS_ANALYSIS`, not guessed.
-- [ ] Chosen design is the smallest that satisfies the criteria; alternatives are
-      recorded when a meaningful trade-off exists (may be omitted in LITE with a note).
-- [ ] Test strategy names concrete checks from the validation checklist.
-- [ ] System Map files needing update after implementation are listed.
-- [ ] Architecture fits the approved single-file static app constraints unless the
-      design explicitly justifies a different structure.
-- [ ] No product code was changed in this stage.
+- [ ] 需求與每個 `AC-n` 都已處理或明確標記為未解決。
+- [ ] 現有行為引用實際的 `index.html:NN` 行號；沒有憑空捏造的元件。
+- [ ] 已查閱 `system-map/CHANGE-IMPACT.md`；每個受影響的元件卡片、介面與依賴都已具名。
+- [ ] 當 `localStorage` 或任務結構改變時，已處理資料/儲存相容性。
+- [ ] 未知項標記為 `UNKNOWN` 或 `NEEDS_ANALYSIS`，而非猜測。
+- [ ] 所選設計是滿足條件的最小設計；當存在有意義的取捨時記錄替代方案（LITE 可省略但需註明）。
+- [ ] 測試策略指明驗證檢查清單中的具體檢查。
+- [ ] 列出實作後需更新的系統地圖檔案。
+- [ ] 架構符合已核准的單一檔案靜態應用程式限制，除非設計明確證明不同結構的正當性。
+- [ ] 本階段未變更任何產品程式碼。

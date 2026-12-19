@@ -1,66 +1,66 @@
-# System Map - how to walk it and keep it true
+# 系統地圖 - 如何瀏覽並保持其真實
 
-## What the system is
+## 系統是什麼
 
-Orca is a single static HTML page, `index.html` (838 lines, checked 2026-12-19),
-containing inline CSS and one inline script IIFE. It runs directly from
-`file://` or any static host. No build step, package manager, network request,
-backend, tests, or external assets exist in the repository.
+Orca 是單一靜態 HTML 頁面，`index.html`（838 行，檢查於 2026-12-19），
+包含行內 CSS 與一個行內腳本 IIFE。可直接從
+`file://` 或任何靜態主機執行。儲存庫中不存在建置步驟、套件管理器、網路請求、
+後端、測試或外部資源。
 
-## Verification
+## 驗證
 
-- Verified at repository commit `29049e7` on 2026-12-19; `git status -- index.html` is
-  clean. Every card cites `index.html:NN` lines from that revision.
-- `status: verified` requires a date, a commit and line citations. If you cannot
-  verify a claim, label it `NEEDS_ANALYSIS` or do not write it.
-- The components are **logical responsibilities inside one IIFE**, not separate files
-  or modules. A function can touch several components; use the cited lines.
+- 驗證於儲存庫提交 `29049e7` 的 2026-12-19；`git status -- index.html` 為
+  乾淨。每張卡片引用該修訂版的 `index.html:NN` 行號。
+- `status: verified` 需要日期、提交與行號引用。若無法
+  驗證某項主張，標記為 `NEEDS_ANALYSIS` 或不要寫入。
+- 元件是**單一 IIFE 內的邏輯職責**，不是分離的檔案
+  或模組。一個函式可觸及多個元件；請使用引用的行號。
 
-## Universes
+## 宇宙
 
-| Universe | Meaning here |
+| 宇宙 | 此處意義 |
 |---|---|
-| `live` | Code that runs in `index.html` today and its localStorage contract |
-| `leftover` | None found in source at verification |
-| `ghost` | None found; do not treat a roadmap idea as existing capability |
+| `live` | 今日於 `index.html` 執行的程式碼及其 localStorage 契約 |
+| `leftover` | 驗證時原始碼中未發現 |
+| `ghost` | 未發現；勿將藍圖構想視為既有能力 |
 
-## Name collisions (state both once)
+## 名稱衝突（各說明一次）
 
-| Name | Meaning |
+| 名稱 | 意義 |
 |---|---|
-| Orca | Project/workspace name; product code is always `index.html` |
-| component | Logical responsibility in `COMPONENTS/`, not an enforced JS module |
-| Task | `TASK-###` Work Item record in `../work-items/`; **not** an entry of the saved todo list `state.tasks[]` (called a "todo" or "task item" in code) |
-| focus session | One 25-minute focus countdown (`FOCUS_MS`), not a Work Item stage |
-| break | One 5-minute break countdown (`BREAK_MS`) that follows a focus session |
-| tomato | Counter `focusCount` (global per day) and `task.tomatoes` (per task item) |
+| Orca | 專案/工作區名稱；產品程式碼一律為 `index.html` |
+| component | `COMPONENTS/` 中的邏輯職責，不是強制執行的 JS 模組 |
+| Task | `../work-items/` 中的 `TASK-###` 工作項目紀錄；**不是**已儲存待辦清單 `state.tasks[]` 的項目（程式碼中稱為 "todo" 或 "task item"） |
+| focus session | 一次 25 分鐘專注倒數（`FOCUS_MS`），不是工作項目階段 |
+| break | 專注工作階段之後的一次 5 分鐘休息倒數（`BREAK_MS`） |
+| tomato | 計數器 `focusCount`（每日全域）與 `task.tomatoes`（每任務項目） |
 
-## Walk order
+## 瀏覽順序
 
-1. `SYSTEM.md` (where can I go) → `CHANGE-IMPACT.md` (what does my change hit).
-2. Open only the component cards listed; each card links its connected cards and
-   sources.
-3. For flows open `processes/<name>.md`; for contracts open `INTERFACES.md`.
-4. Verify uncertain claims against `../index.html` lines before relying on them.
+1. `SYSTEM.md`（我可以去哪）→ `CHANGE-IMPACT.md`（我的變更會影響什麼）。
+2. 僅開啟列出的元件卡片；每張卡片連結其相連卡片與
+   原始碼。
+3. 流程請開啟 `processes/<name>.md`；契約請開啟 `INTERFACES.md`。
+4. 倚賴不確定的主張前，先對照 `../index.html` 行號驗證。
 
-## Update protocol after a product change
+## 產品變更後的更新協定
 
-A change is not done until the map is true again:
+產品變更完成前，地圖必須再次為真：
 
-1. Use `CHANGE-IMPACT.md` before editing to list affected cards and map files.
-2. After editing code, re-check every cited `index.html:NN` line in affected cards;
-   update citations, behavior, Hits/Does not hit, and any interfaces/dependencies.
-3. Update card frontmatter: `status: needs-recheck` while stale, then `verified` with
-   the new date and commit. Never leave stale citations marked verified.
-4. Rebuild `COMPONENTS/_index.md` and `processes/_index.md`:
+1. 編輯前使用 `CHANGE-IMPACT.md` 列出受影響卡片與地圖檔案。
+2. 編輯程式碼後，重新檢查受影響卡片中每個引用的 `index.html:NN` 行號；
+   更新引用、行為、影響/不影響，以及任何介面/相依關係。
+3. 更新卡片 frontmatter：過期時為 `status: needs-recheck`，然後以
+   新日期與提交設為 `verified`。絕不讓過期引用標記為 `verified`。
+4. 重建 `COMPONENTS/_index.md` 與 `processes/_index.md`：
    `node _tools/index.mjs system-map/COMPONENTS system-map/processes`
-5. Update `CHANGE-IMPACT.md` if a new component/interface/edge exists; if the system
-   gained a real new area, add a card from `../_templates/component.md`.
-6. Record unresolved facts as `NEEDS_ANALYSIS`; never invent architecture.
-7. Run `node _tools/links.mjs` from the `icm/` root.
+5. 若存在新元件/介面/邊，更新 `CHANGE-IMPACT.md`；若系統
+   確實獲得新領域，從 `../_templates/component.md` 新增卡片。
+6. 將未解事實記錄為 `NEEDS_ANALYSIS`；絕不憑空架構。
+7. 從 `icm/` 根目錄執行 `node _tools/links.mjs`。
 
-## What this map does not cover
+## 此地圖不涵蓋的內容
 
-The repository's pre-existing development workflow files (root `AGENTS.md`,
-`.opencode/`, `docs/tasks/`) are not product runtime components. They are outside this
-map except as noted in `DEPENDENCIES.md` (outside consumers).
+儲存庫既有的開發工作流程檔案（根目錄 `AGENTS.md`、
+`.opencode/`、`docs/tasks/`）不是產品執行期元件。它們不在此
+地圖範圍內，除非 `DEPENDENCIES.md`（外部消費者）另有註明。

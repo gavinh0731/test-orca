@@ -1,74 +1,56 @@
-# Pipeline - how a Work Item moves
+# 流程 - 工作項目如何推進
 
-One job: decide which stages a Work Item runs, in what order, and what each stage must
-deliver before the next one starts. Status values and every legal transition live in
-`../_meta/state-machine.md`; this file owns the routing rules and the stage map.
+一項職責：決定一個工作項目要經過哪些階段、以什麼順序進行，以及每個階段在下一階段開始前必須交付什麼。狀態值與每一項合法轉換位於 `../_meta/state-machine.md`；本檔案負責路由規則與階段地圖。
 
-## Stages
+## 階段
 
-| Stage | Folder | Job | Deliverable (in the Work Item folder) | Exit check |
+| 階段 | 資料夾 | 職責 | 交付物（位於工作項目資料夾內） | 退出檢查 |
 |---|---|---|---|---|
-| 01 | `01_architecture/` | understand impact and design | `architecture.md` | `G1-ARCHITECTURE` human approval |
-| 02 | `02_planning/` | decompose into executable Tasks | `plan.md` + `tasks/TASK-###.md` | `G2-PLAN` human approval |
-| 03 | `03_development/` | implement, integrate, review | source changes, Task evidence, `development.md` | all Tasks `DONE`, reviewed, evidence complete |
-| 04 | `04_validation/` | independently verify, regress, close | `validation.md`, defects | QA PASS then `G3-CLOSURE` human approval |
+| 01 | `01_architecture/` | 理解影響並設計 | `architecture.md` | `G1-ARCHITECTURE` 人類核准 |
+| 02 | `02_planning/` | 拆解為可執行任務 | `plan.md` + `tasks/TASK-###.md` | `G2-PLAN` 人類核准 |
+| 03 | `03_development/` | 實作、整合、審查 | 原始碼變更、任務證據、`development.md` | 所有任務為 `DONE`、已審查、證據完整 |
+| 04 | `04_validation/` | 獨立驗證、回歸、關閉 | `validation.md`、缺陷 | QA PASS 後為 `G3-CLOSURE` 人類核准 |
 
-There is no initiation, release, deployment, maintenance or product-lifecycle stage.
-New features and bug fixes are new Work Items, never new pipelines.
+沒有啟動、發布、部署、維護或產品生命週期階段。新功能與錯誤修正都是新的工作項目，絕不是新的流程。
 
-## Conditional routes
+## 條件路由
 
-The route is decided at `TRIAGE` and written to the Work Item frontmatter
-(`route`, `architecture_mode`) and `stage-log.md`. When in doubt, use the safer
-fuller route. Mandatory: `PLANNING → DEVELOPMENT → VALIDATION` for every Work Item.
+路由在 `TRIAGE` 決定，並寫入工作項目 frontmatter（`route`、`architecture_mode`）與 `stage-log.md`。有疑問時，採用較安全、較完整的路由。強制規定：每個工作項目都必須經過 `PLANNING → DEVELOPMENT → VALIDATION`。
 
-| Case | Rule id | Route | `architecture_mode` | Gate |
+| 案例 | 規則 ID | 路由 | `architecture_mode` | 關卡 |
 |---|---|---|---|---|
-| Any `FEATURE` | `ROUTE-FEATURE-FULL` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
-| `BUG`, every simple-bug condition below | `ROUTE-BUG-SIMPLE` | PLANNING → DEVELOPMENT → VALIDATION | `SKIPPED` | skip record, G2, G3 |
-| Any other `BUG` | `ROUTE-BUG-FULL` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
-| `IMPROVEMENT`, every low-risk condition below | `ROUTE-IMPROVEMENT-LITE` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `LITE` | G1, G2, G3 |
-| Any other `IMPROVEMENT` | `ROUTE-IMPROVEMENT-FULL` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
-| Anything else, unclear, or rule conditions not all true | default | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
+| 任何 `FEATURE` | `ROUTE-FEATURE-FULL` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
+| `BUG`，符合下方所有簡單錯誤條件 | `ROUTE-BUG-SIMPLE` | PLANNING → DEVELOPMENT → VALIDATION | `SKIPPED` | 跳過紀錄, G2, G3 |
+| 任何其他 `BUG` | `ROUTE-BUG-FULL` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
+| `IMPROVEMENT`，符合下方所有低風險條件 | `ROUTE-IMPROVEMENT-LITE` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `LITE` | G1, G2, G3 |
+| 任何其他 `IMPROVEMENT` | `ROUTE-IMPROVEMENT-FULL` | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
+| 其他任何情況、不清楚，或規則條件未全部成立 | 預設 | ARCHITECTURE → PLANNING → DEVELOPMENT → VALIDATION | `FULL` | G1, G2, G3 |
 
-### `ROUTE-BUG-SIMPLE` - all conditions must hold
+### `ROUTE-BUG-SIMPLE` - 所有條件都必須成立
 
-1. The BUG is reproducible with concrete steps; expected and actual behavior are clear.
-2. Existing System Map identifies the affected component(s); no component, interface or
-   data-model addition is required.
-3. The fix changes no entry in `system-map/INTERFACES.md`, no localStorage schema/key,
-   no public UI behavior outside the defect, and adds no dependency.
-4. No security, privacy, or data-loss impact; no migration needed.
-5. The fix is localized (route rule: expected to need at most two Tasks, all in one
-   component) and has testable acceptance criteria including a regression check.
-6. Any doubt or unknown means **full route**, not a skip.
+1. 此 BUG 可透過具體步驟重現；預期與實際行為清楚。
+2. 現有系統地圖指出受影響的元件；不需要新增任何元件、介面或資料模型。
+3. 修正不會變更 `system-map/INTERFACES.md` 中的任何項目、不變更 localStorage schema/key、不變更缺陷之外的公開 UI 行為，且不新增依賴。
+4. 沒有安全、隱私或資料遺失影響；不需要遷移。
+5. 修正範圍局部（路由規則：預期最多需要兩個任務，且都在同一元件內），並具有可測試的驗收條件，包含回歸檢查。
+6. 任何疑慮或未知情況都代表要走**完整路由**，而不是跳過。
 
-### `ROUTE-IMPROVEMENT-LITE` - all conditions must hold
+### `ROUTE-IMPROVEMENT-LITE` - 所有條件都必須成立
 
-1. It improves existing behavior; it is not a new feature or new component.
-2. It changes no interface contract, localStorage schema, external dependency, or
-   security/permission boundary; it is easily reversible.
-3. Affected components, interfaces and existing behavior are confirmed from the
-   current System Map; no `NEEDS_ANALYSIS` unknown is load-bearing.
-4. The `architecture.md` may be short but must contain requirement analysis, existing
-   behavior, impact analysis with map citations, a technical note and test strategy.
-   No long alternatives section is required.
+1. 它改善現有行為；不是新功能或新元件。
+2. 它不變更任何介面契約、localStorage schema、外部依賴或安全/權限邊界；且易於還原。
+3. 受影響的元件、介面與現有行為已從目前的系統地圖確認；沒有關鍵性的 `NEEDS_ANALYSIS` 未知項。
+4. `architecture.md` 可以簡短，但必須包含需求分析、現有行為、附地圖引用的影響分析、技術說明與測試策略。不需要冗長的替代方案章節。
 
-A route that is not strictly produced by these rules needs a `ROUTE-EXCEPTION`
-approval in `approval-log.md` before triage can finish.
+非嚴格由這些規則產生的路由，必須在分診完成前於 `approval-log.md` 取得 `ROUTE-EXCEPTION` 核准。
 
-## Skip record requirements
+## 跳過紀錄要求
 
-Every skipped or shortened stage records, in `stage-log.md`: rule id, reason, risk
-judgment, confirmation that downstream stages have what they need, deciding agent and
-human approval reference when applicable. Format is normative in
-`../_meta/state-machine.md`. `PLANNING`, `DEVELOPMENT`, `VALIDATION`, and the gates
-listed in `../_meta/approval-and-change.md` are never skipped.
+每個被跳過或縮短的階段，都要在 `stage-log.md` 記錄：規則 ID、原因、風險判斷、確認下游階段已具備所需內容、決策代理，以及適用時的人類核准依據。格式規範於 `../_meta/state-machine.md`。`PLANNING`、`DEVELOPMENT`、`VALIDATION` 以及 `../_meta/approval-and-change.md` 所列的關卡絕不可跳過。
 
-## Reading order for a stage agent
+## 階段代理的閱讀順序
 
-1. `../../AGENTS.md` and `../../CONTEXT.md` if you just arrived.
-2. Your role contract in `../../agents/`.
-3. This pipeline map, then your stage's `CONTEXT.md`.
-4. The Work Item's `CONTEXT.md`, `stage-log.md`, `approval-log.md`, and inputs named
-   by the stage contract. Never load other Work Items' files.
+1. 若你剛加入，閱讀 `../../AGENTS.md` 與 `../../CONTEXT.md`。
+2. 你在 `../../agents/` 的角色契約。
+3. 本流程地圖，然後是你所在階段的 `CONTEXT.md`。
+4. 工作項目的 `CONTEXT.md`、`stage-log.md`、`approval-log.md`，以及階段契約指定的輸入。絕不載入其他工作項目的檔案。

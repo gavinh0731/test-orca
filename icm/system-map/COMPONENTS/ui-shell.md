@@ -1,7 +1,7 @@
 ---
 type: component
-title: UI Shell
-description: Static HTML/CSS shell, theme variables and mode attribute, responsive layout, DOM ids, date header.
+title: UI 外殼
+description: 靜態 HTML/CSS 外殼、主題變數與模式屬性、響應式版面、DOM id、日期標頭。
 cluster: ui
 universe: live
 status: verified
@@ -10,56 +10,56 @@ commit: 29049e7
 source: index.html
 ---
 
-# UI Shell
+# UI 外殼
 
-The static page around the two panels: CSS custom properties and `body[data-mode]`
-theme (`index.html:8-23`, `index.html:337`), layout/responsive CSS
-(`index.html:36-335`), element ids the script requires (`index.html:339-408`), and the
-date header renderer (`index.html:496-502`).
+圍繞兩個面板的靜態頁面：CSS 自訂屬性與 `body[data-mode]`
+主題（`index.html:8-23`、`index.html:337`）、版面/響應式 CSS
+（`index.html:36-335`）、腳本所需的元素 id（`index.html:339-408`），以及
+日期標頭渲染器（`index.html:496-502`）。
 
-## Why this shape
+## 為何如此設計
 
-Everything is one HTML file with no components or assets; the script reaches the DOM by
-fixed ids (`index.html:429-449`) and toggles theme by setting `document.body.dataset.mode`
-(`index.html:641`, initial `index.html:831`). CSS variables change the accent colors
-for focus vs break (`index.html:8-23`). At `max-width: 820px` the two-column grid
-collapses to one column (`index.html:329-335`).
+所有內容都在單一 HTML 檔案中，沒有元件或資源；腳本依
+固定 id 觸及 DOM（`index.html:429-449`），並透過設定 `document.body.dataset.mode`
+切換主題（`index.html:641`，初始 `index.html:831`）。CSS 變數為專注與休息變更強調色
+（`index.html:8-23`）。在 `max-width: 820px` 時雙欄格線
+收合為單欄（`index.html:329-335`）。
 
-## Shape
+## 形狀
 
-- Theme tokens: `:root` variables and `body[data-mode="break"]` overrides
-  (`index.html:8-23`).
-- Panels/markup: header/date (`index.html:339-348`), focus panel
-  (`index.html:353-379`), todo panel (`index.html:382-399`), toast markup
-  (`index.html:404-408`), script container (`index.html:410-835`).
-- Date header: local date + weekday text in `#dateText` (`index.html:496-502`).
-- Static hint says "專注 25 分鐘 · 休息 5 分鐘" (`index.html:347`) - manually coupled
-  to `FOCUS_MS`/`BREAK_MS`.
+- 主題 token：`:root` 變數與 `body[data-mode="break"]` 覆寫
+  （`index.html:8-23`）。
+- 面板/標記：標頭/日期（`index.html:339-348`）、專注面板
+  （`index.html:353-379`）、待辦面板（`index.html:382-399`）、toast 標記
+  （`index.html:404-408`）、腳本容器（`index.html:410-835`）。
+- 日期標頭：`#dateText` 中的本地日期 + 星期文字（`index.html:496-502`）。
+- 靜態提示寫著「專注 25 分鐘 · 休息 5 分鐘」（`index.html:347`）— 手動耦合
+  至 `FOCUS_MS`/`BREAK_MS`。
 
-## Connected to
+## 連接關係
 
-- **marked up for:** [timer-engine](timer-engine.md), [todo-list](todo-list.md),
-  [toast](toast.md).
-- **looks-like-but-is-not:** CSS classes/ids are not private; changing an id used in
-  `index.html:429-449` breaks the script at load.
+- **標記供：** [timer-engine](timer-engine.md)、[todo-list](todo-list.md)、
+  [toast](toast.md)。
+- **看似相關但並非：** CSS 類別/id 不是私有的；變更
+  `index.html:429-449` 中使用的 id 會在載入時破壞腳本。
 
-## If you change this
+## 若你變更此項
 
-- **Hits:** every component that reads a changed `id`, `data-mode`, or shared class;
-  [timer-engine](timer-engine.md) when changing `body[data-mode]`/ring styles;
-  [todo-list](todo-list.md) and [toast](toast.md) when changing their markup/CSS;
-  validation `THEME-01`, `SMOKE-*`.
-- **Does not hit:** [persistence](persistence.md) or [audio-cue](audio-cue.md) unless
-  their ids/names are removed; JS state logic when only colors change.
+- **影響：** 每個讀取變更後 `id`、`data-mode` 或共用類別的元件；
+  變更 `body[data-mode]`/圓環樣式時影響 [timer-engine](timer-engine.md)；
+  變更其標記/CSS 時影響 [todo-list](todo-list.md) 與 [toast](toast.md)；
+  驗證 `THEME-01`、`SMOKE-*`。
+- **不影響：** [persistence](persistence.md) 或 [audio-cue](audio-cue.md)，除非
+  其 id/名稱被移除；僅變更顏色時的 JS 狀態邏輯。
 
-## Surfaces
+## 表面
 
-| Surface | Role |
+| 表面 | 角色 |
 |---|---|
-| DOM ids in HTML | read by script at startup |
-| `body[data-mode]` | read by CSS, written by timer `setMode` |
-| viewport breakpoint 820px | responsive layout |
+| HTML 中的 DOM id | 啟動時由腳本讀取 |
+| `body[data-mode]` | 由 CSS 讀取，由計時器 `setMode` 寫入 |
+| 視口斷點 820px | 響應式版面 |
 
-## See
+## 參見
 
-- Source: `index.html:1-408`, `index.html:496-502`
+- 原始碼：`index.html:1-408`、`index.html:496-502`

@@ -1,56 +1,53 @@
-# Work Items - the Record Library
+# 工作項目 - 紀錄庫
 
-One job: hold one durable record per `ORCA-###` Work Item, so any agent can recover
-the full state from disk without the earlier chat. A Work Item is the unit of work
-for a feature, improvement or bug fix; its Tasks are the claimable units an Engineer
-executes.
+單一職責：每個 `ORCA-###` 工作項目保存一份持久紀錄，讓任何代理都能從磁碟
+復原完整狀態，而不依賴先前的對話。工作項目是功能、改善或錯誤修正的工作單位；
+其任務是 Engineer 可認領的執行單位。
 
-## Contract
+## 契約
 
-- Create a new folder `ORCA-###/` by copying the Intake record files from
-  `../_templates/work-item/`; stage agents copy deliverable starters from
-  `../_templates/records/` when producing them. Never start from a blank page and
-  never reuse an ID. IDs come from `../_meta/conventions.md`.
-- `ORCA-###/CONTEXT.md` holds the Work Item frontmatter (single source of truth for
-  `status`, `current_stage`, `route`, `priority`, `dependencies`, etc.). Fields and
-  allowed values: `../_meta/work-item-schema.md`.
-- Legal state changes, gates and skip records: `../_meta/state-machine.md`.
-- Human decisions live only in `approval-log.md`; state history and skips live only
-  in `stage-log.md`. Both are append-only.
-- Approved deliverables are never overwritten. New facts go through
-  `../_meta/approval-and-change.md`.
-- `tasks/` holds one `TASK-###.md` per Task, created during stage 02 and copied from
-  `../_templates/task.md`. Task fields: `../_meta/task-schema.md`.
-- `tasks/.claims/TASK-###.lock` is a live lease owned only by
-  `node _tools/claim_task.mjs`; never edit or delete a lock by hand.
+- 從 `../_templates/work-item/` 複製受理紀錄檔案，建立新資料夾 `ORCA-###/`；
+  階段代理在產出交付物時，從 `../_templates/records/` 複製交付物起始範本。
+  絕不從白紙開始，也絕不重複使用 ID。ID 來自 `../_meta/conventions.md`。
+- `ORCA-###/CONTEXT.md` 保存工作項目 frontmatter（`status`、`current_stage`、
+  `route`、`priority`、`dependencies` 等的唯一真實來源）。欄位與允許值：
+  `../_meta/work-item-schema.md`。
+- 合法的狀態變更、關卡與略過紀錄：`../_meta/state-machine.md`。
+- 人類決定只存在於 `approval-log.md`；狀態歷史與略過只存在於 `stage-log.md`。
+  兩者皆僅可附加。
+- 已核准的交付物絕不覆寫。新事實應經由 `../_meta/approval-and-change.md` 處理。
+- `tasks/` 為每個任務保存一份 `TASK-###.md`，於階段 02 建立，並從
+  `../_templates/task.md` 複製。任務欄位：`../_meta/task-schema.md`。
+- `tasks/.claims/TASK-###.lock` 是僅由 `node _tools/claim_task.mjs` 持有的作用中
+  租約；絕不手動編輯或刪除鎖定檔。
 
-## Folder map
+## 資料夾地圖
 
-| Path | Written by | Purpose |
+| 路徑 | 撰寫者 | 用途 |
 |---|---|---|
-| `ORCA-###/CONTEXT.md` | Intake; state fields by Coordinator/current stage | Record card, metadata, current blocker, reading map |
-| `ORCA-###/requirement.md` | Intake | Problem, expected behavior, scope, constraints, `AC-n` |
-| `ORCA-###/architecture.md` | Architect | Impact analysis, design, technical review (or LITE note) |
-| `ORCA-###/plan.md` | Planner | Strategy, task map, AC coverage, test strategy |
-| `ORCA-###/tasks/TASK-###.md` | Planner; Engineers/Reviewers per rules | Task contract, progress, result, review |
-| `ORCA-###/development.md` | Engineers / Coordinator at stage close | Integration, files, checks, review results |
-| `ORCA-###/validation.md` | QA | AC results, checks, defects `DEF-###`, recommendation |
-| `ORCA-###/approval-log.md` | Receiving agent records exact human wording | Gate and change decisions |
-| `ORCA-###/stage-log.md` | Intake, stage agents, Coordinator, claim tool | State, skip, gate and blocker history |
-| `_index.md` | `node _tools/index.mjs work-items` | Generated listing of records; never edit |
-| `../_index/work-items.md` | `node _tools/work_index.mjs` | Generated cross-item status table |
-| `../_index/ready-tasks.md` | `node _tools/work_index.mjs` | Generated pickable Task list and stale claims |
+| `ORCA-###/CONTEXT.md` | 受理；狀態欄位由 Coordinator／目前階段更新 | 紀錄卡、中繼資料、目前阻礙、閱讀地圖 |
+| `ORCA-###/requirement.md` | 受理 | 問題、預期行為、範圍、限制、`AC-n` |
+| `ORCA-###/architecture.md` | 架構師 | 影響分析、設計、技術審查（或 LITE 註記） |
+| `ORCA-###/plan.md` | 規劃師 | 策略、任務地圖、驗收條件涵蓋、測試策略 |
+| `ORCA-###/tasks/TASK-###.md` | 規劃師；依規則由工程師／審查者更新 | 任務契約、進度、結果、審查 |
+| `ORCA-###/development.md` | 工程師／Coordinator 於階段關閉時 | 整合、檔案、檢查、審查結果 |
+| `ORCA-###/validation.md` | QA | 驗收條件結果、檢查、缺陷 `DEF-###`、建議 |
+| `ORCA-###/approval-log.md` | 接收代理記錄使用者的原話 | 關卡與變更決定 |
+| `ORCA-###/stage-log.md` | 受理、階段代理、Coordinator、認領工具 | 狀態、略過、關卡與阻礙歷史 |
+| `_index.md` | `node _tools/index.mjs work-items` | 產生的紀錄清單；絕不編輯 |
+| `../_index/work-items.md` | `node _tools/work_index.mjs` | 產生的跨項目狀態表 |
+| `../_index/ready-tasks.md` | `node _tools/work_index.mjs` | 產生的可認領任務清單與過期認領 |
 
-## Lifecycle at a glance
+## 生命週期概覽
 
-`NEW` -> `TRIAGE` -> `READY` -> (stage work) -> `REVIEW` -> human gate -> next stage
--> `VALIDATING` -> `REVIEW` -> `G3-CLOSURE` -> `COMPLETED`. A `BUG` that meets every
-`ROUTE-BUG-SIMPLE` condition skips `ARCHITECTURE` with a mandatory skip record; an
-`IMPROVEMENT` may use `LITE` architecture. `BLOCKED` pauses any non-terminal state;
-`CANCELLED` is terminal. Details: `../meta/state-machine.md` and
-`../pipeline/CONTEXT.md`.
+`NEW` -> `TRIAGE` -> `READY` -> （階段工作）-> `REVIEW` -> 人類關卡 -> 下一階段
+-> `VALIDATING` -> `REVIEW` -> `G3-CLOSURE` -> `COMPLETED`。符合所有
+`ROUTE-BUG-SIMPLE` 條件的 `BUG` 會在附必要略過紀錄下略過 `ARCHITECTURE`；
+`IMPROVEMENT` 可使用 `LITE` 架構。`BLOCKED` 會暫停任何非終止狀態；
+`CANCELLED` 為終止狀態。細節：`../meta/state-machine.md` 與
+`../pipeline/CONTEXT.md`。
 
-## Commands (run from `icm/`)
+## 指令（在 `icm/` 中執行）
 
 ```
 node _tools/work_index.mjs            # validate and rebuild _index/work-items.md + ready-tasks.md
@@ -60,21 +57,20 @@ node _tools/links.mjs                 # check links and contract inputs
 node _tools/claim_task.mjs --help     # atomic Task claim / heartbeat / release
 ```
 
-## How to start or resume
+## 如何開始或恢復
 
-1. Read `../_index/work-items.md`, then the item's `CONTEXT.md`, `stage-log.md` and
-   `approval-log.md`.
-2. Open the role contract for the actor named in `../agents/CONTEXT.md`.
-3. Follow that stage's contract in `../pipeline/`; load only the inputs it names.
-4. A cold agent never relies on chat memory: the record, logs and Task files are the
-   state.
+1. 閱讀 `../_index/work-items.md`，再閱讀該項目的 `CONTEXT.md`、`stage-log.md` 與
+   `approval-log.md`。
+2. 開啟 `../agents/CONTEXT.md` 中指名之角色的角色契約。
+3. 遵循 `../pipeline/` 中該階段的契約；只載入其指名的輸入。
+4. 冷啟動代理絕不依賴對話記憶：紀錄、日誌與任務檔案才是狀態。
 
-## Adding a Work Item
+## 新增工作項目
 
-1. Intake assigns the next unused `ORCA-###` and copies the Intake files from
-   `../_templates/work-item/` into `work-items/ORCA-###/`.
-2. Fill `CONTEXT.md`, `requirement.md`, triage fields, `route`, `architecture_mode`,
-   and append `CREATE`, `ROUTE`, `TRIAGE -> READY` events as they occur.
-3. Rebuild indexes with `node _tools/work_index.mjs` and `node _tools/index.mjs
-   work-items`; run `node _tools/work_index.mjs --check` and `node _tools/links.mjs`.
-4. Report the record path, route rule and open questions to the human owner.
+1. 受理指派下一個未使用的 `ORCA-###`，並將受理檔案從
+   `../_templates/work-item/` 複製到 `work-items/ORCA-###/`。
+2. 填寫 `CONTEXT.md`、`requirement.md`、分診欄位、`route`、`architecture_mode`，
+   並在 `CREATE`、`ROUTE`、`TRIAGE -> READY` 事件發生時附加至日誌。
+3. 以 `node _tools/work_index.mjs` 與 `node _tools/index.mjs work-items`
+   重建索引；執行 `node _tools/work_index.mjs --check` 與 `node _tools/links.mjs`。
+4. 向人類擁有者報告紀錄路徑、路由規則與待解問題。

@@ -12,33 +12,33 @@ source: index.html
 
 # {Component name}
 
-{One sentence: the responsibility; note it is logical, inside the IIFE, if so.}
+{一句話：說明職責；若它在 IIFE 內，請註明其為邏輯上的元件。}
 
-## Why this shape
+## 為什麼是這個形狀
 
-{The load-bearing why, not a field tour.}
+{承載設計的「為何」，而不是欄位導覽。}
 
-## Shape
+## 形狀
 
-- {state, functions, constants, DOM with citations `index.html:NN`}
+- {狀態、函式、常數、DOM，附引用 `index.html:NN`}
 
-## Connected to
+## 連接關係
 
 - **uses:**
 - **used by:**
 - **looks-like-but-is-not:**
 
-## If you change this
+## 如果你改動這個元件
 
-- **Hits:**
-- **Does not hit:** {name the obvious wrong component}
+- **會影響：**
+- **不會影響：** {指出顯而易見但其實不受影響的錯誤元件}
 
-## Surfaces
+## 介面
 
-| Surface | Role |
+| 介面 | 角色 |
 |---|---|
-| {who} | {reads / writes} |
+| {誰} | {讀取 / 寫入} |
 
-## See
+## 參見
 
-- Source: `index.html:NN`
+- 原始碼：`index.html:NN`

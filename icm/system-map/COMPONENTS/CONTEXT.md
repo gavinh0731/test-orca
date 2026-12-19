@@ -1,33 +1,33 @@
-# COMPONENTS - logical parts of Orca
+# COMPONENTS - Orca 的邏輯部分
 
-One job: hold one card per logical component of `index.html`, copied from
-`../../_templates/component.md`, and a generated index. A component is a cluster of
-responsibility inside the single-file app; it is not a separate module.
+一項職責：為 `index.html` 的每個邏輯元件持有依
+`../../_templates/component.md` 複製的一張卡片，以及產生的索引。元件是
+單一檔案應用程式內的職責叢集；它不是獨立模組。
 
-## Card contract
+## 卡片契約
 
-Every card has frontmatter `type: component`, `status`, `verified`, `commit`, `source`
-and the body sections: one-sentence identity, **Why this shape**, **Shape** with
-`index.html:NN` citations, **Connected to**, **If you change this** (Hits / Does not
-hit, first-order only), **Surfaces**, **See**. Hit lists must name the *obvious next*
-component that is **wrong** too.
+每張卡片有 frontmatter `type: component`、`status`、`verified`、`commit`、`source`
+以及正文區段：一句話身分、**為何如此設計**、**形狀** 與
+`index.html:NN` 引用、**連接關係**、**若你變更此項**（影響 / 不
+影響，僅一階）、**表面**、**參見**。影響清單也必須指名那個
+**錯誤**的*明顯下一個*元件。
 
-## Clusters and cards
+## 叢集與卡片
 
-| Cluster | Card | Responsibility |
+| 叢集 | 卡片 | 職責 |
 |---|---|---|
-| runtime | [timer-engine](timer-engine.md) | countdown, modes, finish handoff, title/ring updates |
-| data-ui | [todo-list](todo-list.md) | today's todo items, current item, rendering, actions |
-| data | [persistence](persistence.md) | per-day localStorage snapshot load/save |
-| audio | [audio-cue](audio-cue.md) | synthesized finish chime |
-| ui | [toast](toast.md) | transient message + action button |
-| ui | [ui-shell](ui-shell.md) | page shell, CSS theme/layout, DOM ids, date header |
+| runtime | [timer-engine](timer-engine.md) | 倒數、模式、完成交接、標題/圓環更新 |
+| data-ui | [todo-list](todo-list.md) | 今日待辦項目、目前項目、渲染、動作 |
+| data | [persistence](persistence.md) | 以本地日期為鍵的每日 localStorage 快照載入/儲存 |
+| audio | [audio-cue](audio-cue.md) | 合成的完成提示音 |
+| ui | [toast](toast.md) | 過渡訊息 + 動作按鈕 |
+| ui | [ui-shell](ui-shell.md) | 頁面外殼、CSS 主題/版面、DOM id、日期標頭 |
 
-Generated index: [`_index.md`](_index.md) (`node _tools/index.mjs system-map/COMPONENTS`).
+產生的索引：[`_index.md`](_index.md)（`node _tools/index.mjs system-map/COMPONENTS`）。
 
-## How to update
+## 如何更新
 
-1. Find candidate cards from `../CHANGE-IMPACT.md`; verify against source lines.
-2. Edit the card's Shape/Hits/Does not hit; `status: needs-recheck` while stale, then
-   `verified` with a fresh date and commit. Keep citations exact.
-3. Rebuild `_index.md`; run `node _tools/links.mjs` from `icm/`.
+1. 從 `../CHANGE-IMPACT.md` 尋找候選卡片；對照原始碼行號驗證。
+2. 編輯卡片的形狀/影響/不影響；過期時 `status: needs-recheck`，然後
+   以新日期與提交設為 `verified`。引用保持精確。
+3. 重建 `_index.md`；從 `icm/` 執行 `node _tools/links.mjs`。

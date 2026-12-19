@@ -1,14 +1,14 @@
-# processes - the real movements
+# processes - 真實的動態
 
-One job: one card per movement that actually runs in `index.html`. Only real flows:
-the focus/break session, todo task lifecycle, and the persistence cycle. Generated
-index: [`_index.md`](_index.md) (`node _tools/index.mjs system-map/processes`).
+一項職責：每個實際在 `index.html` 中執行的動態一張卡片。只有真實流程：
+專注/休息工作階段、待辦任務生命週期與持久化循環。產生的
+索引：[`_index.md`](_index.md)（`node _tools/index.mjs system-map/processes`）。
 
-| Process | Starts with | Ends with |
+| 流程 | 起始於 | 結束於 |
 |---|---|---|
-| [focus-session](focus-session.md) | start/pause/mode buttons | finish -> chime, toast, next mode standby |
-| [task-lifecycle](task-lifecycle.md) | add form / list actions | saved, re-rendered todo list |
-| [state-persistence](state-persistence.md) | page boot | loaded state, write-through saves |
+| [focus-session](focus-session.md) | 開始/暫停/模式按鈕 | 完成 -> 提示音、toast、下一模式待命 |
+| [task-lifecycle](task-lifecycle.md) | 新增表單 / 清單動作 | 已儲存、重新渲染的待辦清單 |
+| [state-persistence](state-persistence.md) | 頁面啟動 | 已載入狀態、寫穿式儲存 |
 
-Use `../../_templates/process.md` when adding a card; name objects in `consumes` /
-`produces` frontmatter as relative links and cite `index.html:NN` in Steps.
+新增卡片時使用 `../../_templates/process.md`；在 frontmatter 的 `consumes` /
+`produces` 中以相對連結命名物件，並在步驟中引用 `index.html:NN`。

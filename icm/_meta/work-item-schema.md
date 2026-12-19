@@ -1,70 +1,70 @@
-# Work Item schema
+# 工作項目 schema
 
-A Work Item is one folder `work-items/ORCA-###/`. Intake copies its core record files
-from `../_templates/work-item/`; later stages copy their deliverable starter from
-`../_templates/records/` when they produce it. Its `CONTEXT.md` frontmatter is the
-single source of truth for the fields below. Do not add nested YAML; the tools parse
-this flat subset.
+工作項目是一個資料夾 `work-items/ORCA-###/`。Intake 從 `../_templates/work-item/`
+複製其核心紀錄檔案；後續階段在產出交付物時，從 `../_templates/records/` 複製
+其交付物起始檔。其 `CONTEXT.md` frontmatter 是下列欄位的
+唯一真實來源。不要加入巢狀 YAML；工具只解析
+這個扁平子集。
 
-## Fields
+## 欄位
 
-| Field | Type | Required | Meaning / home |
+| 欄位 | 類型 | 必要 | 意義／歸屬位置 |
 |---|---|---|---|
-| `id` | `ORCA-###` | yes | Must match folder name |
-| `title` | string | yes | One line, outcome-oriented |
-| `type` | `FEATURE \| BUG \| IMPROVEMENT` | yes | Set at triage |
-| `description` | string | yes | One-line summary; detail lives in `requirement.md` |
-| `priority` | `LOW \| NORMAL \| HIGH \| URGENT` | yes | Set by Intake from requester input; never lowered silently |
-| `status` | see status table | yes | Lifecycle state; rules in `state-machine.md` |
-| `current_stage` | `NONE \| ARCHITECTURE \| PLANNING \| DEVELOPMENT \| VALIDATION \| DONE` | yes | Where the item currently is |
-| `route` | ordered list of stages | yes (after triage) | The stages this item actually runs; always ends with `PLANNING, DEVELOPMENT, VALIDATION` |
-| `architecture_mode` | `FULL \| LITE \| SKIPPED \| null` | yes | Required when routed; `SKIPPED` only for rule-eligible simple bugs |
-| `assignee` | agent id or `null` | yes | Accountable agent for the current single-agent state; Task `assignee` is authoritative in DEVELOPMENT |
-| `dependencies` | list of `ORCA-###` or `[]` | yes | Other Work Items that must be `COMPLETED` before this one can be `READY` or `IN_PROGRESS`; empty if none |
-| `requester` | string | yes | Who reported it; role/name, no secrets |
-| `created` | `YYYY-MM-DD` | yes | Record creation date from system clock |
-| `updated` | `YYYY-MM-DD` | yes | Last state/metadata change date |
+| `id` | `ORCA-###` | 是 | 必須與資料夾名稱相符 |
+| `title` | string | 是 | 單行、成果導向 |
+| `type` | `FEATURE \| BUG \| IMPROVEMENT` | 是 | 分流時設定 |
+| `description` | string | 是 | 單行摘要；細節在 `requirement.md` |
+| `priority` | `LOW \| NORMAL \| HIGH \| URGENT` | 是 | 由 Intake 依請求者輸入設定；絕不默默降低 |
+| `status` | 見狀態表 | 是 | 生命週期狀態；規則見 `state-machine.md` |
+| `current_stage` | `NONE \| ARCHITECTURE \| PLANNING \| DEVELOPMENT \| VALIDATION \| DONE` | 是 | 項目目前所在階段 |
+| `route` | 階段的有序清單 | 是（分流後） | 此項目實際執行的階段；總是以 `PLANNING, DEVELOPMENT, VALIDATION` 結尾 |
+| `architecture_mode` | `FULL \| LITE \| SKIPPED \| null` | 是 | 路由時必要；`SKIPPED` 僅限符合規則的簡單缺陷 |
+| `assignee` | agent id 或 `null` | 是 | 目前單代理狀態的負責代理；在 DEVELOPMENT 中以任務 `assignee` 為準 |
+| `dependencies` | `ORCA-###` 清單或 `[]` | 是 | 其他必須為 `COMPLETED` 才能讓此項目成為 `READY` 或 `IN_PROGRESS` 的工作項目；若無則空 |
+| `requester` | string | 是 | 誰回報的；角色／名稱，不含機密 |
+| `created` | `YYYY-MM-DD` | 是 | 系統時鐘的紀錄建立日期 |
+| `updated` | `YYYY-MM-DD` | 是 | 最後狀態／中繼資料變更日期 |
 
-**Acceptance Criteria** are a required part of the Work Item record but their single
-home is `requirement.md` under `## Acceptance Criteria`, numbered `AC-1`, `AC-2`, ...
-The Work Item `CONTEXT.md` links to that section. A Work Item cannot leave `TRIAGE`
-without at least one testable criterion.
+**驗收條件** 是工作項目紀錄的必要部分，但其唯一歸屬位置是
+`requirement.md` 中 `## Acceptance Criteria` 下的項目，編號為 `AC-1`、`AC-2`、...
+工作項目 `CONTEXT.md` 連結到該區段。工作項目沒有至少一個可測試條件，
+就不能離開 `TRIAGE`。
 
-**Description** detail belongs in `requirement.md` (`Problem / Background`,
-`Expected Behavior`); the frontmatter `description` is only a one-line summary.
+**描述**細節屬於 `requirement.md`（`問題／背景`、
+`預期行為`）；frontmatter `description` 僅為單行摘要。
 
-## Folder contents (created as needed, never deleted)
+## 資料夾內容（視需要建立，絕不刪除）
 
-| Path | Written by | Purpose |
+| 路徑 | 寫入者 | 用途 |
 |---|---|---|
-| `CONTEXT.md` | Intake creates; Coordinator/current stage updates state fields | Record card, metadata, current blocker, reading map |
-| `requirement.md` | Intake (requester wording + criteria) | Problem, expected behavior, scope, constraints, AC |
-| `architecture.md` | Architect | Requirement analysis, system impact, design, technical review (or LITE impact note) |
-| `plan.md` | Planner | Execution plan, task map, dependency order, test strategy |
-| `tasks/TASK-###.md` | Planner creates; Engineer/Reviewer update per rules | One file per Task |
-| `development.md` | Engineers / Coordinator at stage close | Integration summary, files changed, review outcomes, links to task evidence |
-| `validation.md` | QA | AC-by-AC results, checks run, defects `DEF-###`, risks, recommendation |
-| `approval-log.md` | Intake/Coordinator records human words only | Append-only gate decisions and change approvals |
-| `stage-log.md` | Intake, stage agents, Coordinator, claim tool | Append-only state changes, skips, blockers, revisions |
-| `tasks/.claims/TASK-###.lock` | `claim_task.mjs` only | Active claim lock; not a document |
+| `CONTEXT.md` | Intake 建立；Coordinator／目前階段更新狀態欄位 | 紀錄卡、中繼資料、目前阻礙、閱讀地圖 |
+| `requirement.md` | Intake（請求者措辭 + 條件） | 問題、預期行為、範圍、限制、AC |
+| `architecture.md` | Architect | 需求分析、系統影響、設計、技術審查（或 LITE 影響註記） |
+| `plan.md` | Planner | 執行計畫、任務地圖、相依順序、測試策略 |
+| `tasks/TASK-###.md` | Planner 建立；Engineer／Reviewer 依規則更新 | 每個任務一個檔案 |
+| `development.md` | 階段結尾的 Engineer／Coordinator | 整合摘要、變更檔案、審查結果、任務證據連結 |
+| `validation.md` | QA | AC 逐項結果、執行的檢查、缺陷 `DEF-###`、風險、建議 |
+| `approval-log.md` | Intake／Coordinator 僅記錄人類措辭 | 僅附加的關卡決定與變更核准 |
+| `stage-log.md` | Intake、階段代理、Coordinator、認領工具 | 僅附加的狀態變更、略過、阻礙、修訂 |
+| `tasks/.claims/TASK-###.lock` | 僅 `claim_task.mjs` | 作用中的認領鎖；不是文件 |
 
-Absent file = stage deliverable not produced. Placeholder text does not count as done.
+檔案不存在 = 階段交付物尚未產出。佔位文字不算完成。
 
-## Work Item status meanings
+## 工作項目狀態意義
 
-| Status | Meaning | Allowed `current_stage` |
+| 狀態 | 意義 | 允許的 `current_stage` |
 |---|---|---|
-| `NEW` | Registered by Intake; not yet triaged | `NONE` |
-| `TRIAGE` | Type, priority, scope, route and acceptance criteria are being fixed | `NONE` |
-| `READY` | Routed and waiting for the current stage's agent; in DEVELOPMENT, no Task is active and at least one Task is pickable | `ARCHITECTURE`, `PLANNING`, `DEVELOPMENT` |
-| `IN_PROGRESS` | A stage worker is producing that stage's deliverables, or at least one Task is `IN_PROGRESS`/`REVIEW` | `ARCHITECTURE`, `PLANNING`, `DEVELOPMENT` |
-| `BLOCKED` | Cannot proceed; blocker, owner and needed action recorded in `CONTEXT.md` + `stage-log.md` | any non-`DONE` stage, or `NONE` |
-| `REVIEW` | Deliverable complete and waiting for a named human gate decision | `ARCHITECTURE`, `PLANNING`, `VALIDATION` |
-| `VALIDATING` | QA is verifying the item in stage 04 | `VALIDATION` |
-| `COMPLETED` | Human closure approval recorded; item closed | `DONE` |
-| `CANCELLED` | Human cancelled; reason recorded; open Tasks frozen and never queried | frozen stage |
+| `NEW` | 由 Intake 登錄；尚未分流 | `NONE` |
+| `TRIAGE` | 正在確定類型、優先順序、範圍、路由與驗收條件 | `NONE` |
+| `READY` | 已路由並等待目前階段的代理；在 DEVELOPMENT 中，沒有作用中的任務且至少有一個任務可挑選 | `ARCHITECTURE`, `PLANNING`, `DEVELOPMENT` |
+| `IN_PROGRESS` | 階段工作者正在產出該階段的交付物，或至少有一個任務為 `IN_PROGRESS`／`REVIEW` | `ARCHITECTURE`, `PLANNING`, `DEVELOPMENT` |
+| `BLOCKED` | 無法繼續；阻礙、擁有者與所需動作記錄於 `CONTEXT.md` + `stage-log.md` | 任何非 `DONE` 階段，或 `NONE` |
+| `REVIEW` | 交付物完成並等待具名的人類關卡決定 | `ARCHITECTURE`, `PLANNING`, `VALIDATION` |
+| `VALIDATING` | QA 正在階段 04 驗證項目 | `VALIDATION` |
+| `COMPLETED` | 已記錄人類結案核准；項目結案 | `DONE` |
+| `CANCELLED` | 人類取消；已記錄原因；未結任務凍結且絕不查詢 | 凍結的階段 |
 
-Status-by-stage cheat sheet (the validator enforces this):
+狀態對應階段的速查表（驗證器強制執行此表）：
 
 ```
 NONE:         NEW, TRIAGE, BLOCKED, CANCELLED
@@ -75,21 +75,19 @@ VALIDATION:   VALIDATING, REVIEW, BLOCKED, CANCELLED
 DONE:         COMPLETED
 ```
 
-`REVIEW` in `VALIDATION` means QA recommended pass and closure approval is pending.
-A QA failure returns the item to `DEVELOPMENT` (`READY`) without restarting the pipeline.
+`VALIDATION` 中的 `REVIEW` 表示 QA 建議通過且結案核准待決。
+QA 失敗會將項目退回 `DEVELOPMENT`（`READY`），而不重新開始流程。
 
-## Routing fields
+## 路由欄位
 
-- `route` is the ordered subset of
-  `[ARCHITECTURE?, PLANNING, DEVELOPMENT, VALIDATION]`. `PLANNING`, `DEVELOPMENT` and
-  `VALIDATION` can never be skipped.
-- `architecture_mode`:
-  - `FULL` - full `architecture.md` (feature, risky change, non-simple bug).
-  - `LITE` - simplified architecture: System Map impact analysis + short technical
-    note are still mandatory; no long alternatives section. Allowed only for
-    `IMPROVEMENT` meeting every low-risk rule in `../pipeline/CONTEXT.md`.
-  - `SKIPPED` - architecture stage is absent from `route`. Allowed only for `BUG`
-    meeting every simple-bug rule in `../pipeline/CONTEXT.md`; a skip record is
-    mandatory in `stage-log.md`.
-  - `null` - before triage, or when architecture is skipped? Use `SKIPPED`, not `null`.
-- A route change after triage is a change proposal (see `approval-and-change.md`).
+- `route` 是 `[ARCHITECTURE?, PLANNING, DEVELOPMENT, VALIDATION]` 的有序子集。
+  `PLANNING`、`DEVELOPMENT` 與 `VALIDATION` 絕不可略過。
+- `architecture_mode`：
+  - `FULL` - 完整 `architecture.md`（功能、具風險變更、非簡單缺陷）。
+  - `LITE` - 簡化架構：系統地圖影響分析 + 簡短技術註記仍為必要；沒有冗長的
+    替代方案區段。僅允許符合 `../pipeline/CONTEXT.md` 中每項低風險規則的
+    `IMPROVEMENT`。
+  - `SKIPPED` - 架構階段不在 `route` 中。僅允許符合 `../pipeline/CONTEXT.md`
+    中每項簡單缺陷規則的 `BUG`；`stage-log.md` 中強制要有略過紀錄。
+  - `null` - 分流前，或架構被略過時？使用 `SKIPPED`，不要用 `null`。
+- 分流後的路由變更屬於變更提案（見 `approval-and-change.md`）。

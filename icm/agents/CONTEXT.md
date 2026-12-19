@@ -1,45 +1,36 @@
-# agents - how each role acts without chat memory
+# agents - 每個角色如何在沒有聊天記憶下行動
 
-One job: give any freshly started agent an exact entry point, the files it may read,
-the state changes it may make and the stop conditions. Your role contract is the only
-contract you execute.
+一項職責：給任何新啟動的代理明確的進入點、可閱讀的檔案、可做的狀態變更與停止條件。你的角色契約是你唯一執行的契約。
 
-## Cold start (no prior conversation)
+## 冷啟動（沒有先前對話）
 
-1. Read `../AGENTS.md`, then `../CONTEXT.md`.
-2. Read this file, then your role contract below.
-3. Query disk state, never memory:
-   - all Work Items: `../_index/work-items.md`
-   - pickable Tasks: `../_index/ready-tasks.md`
-   - one item: `../work-items/ORCA-###/CONTEXT.md` and its `stage-log.md`
-4. Do only what your contract and `../_meta/state-machine.md` allow. If disk state
-   contradicts chat, disk wins; report the contradiction.
-5. After any state change run `node _tools/work_index.mjs`; if a Task was claimed,
-   only `_tools/claim_task.mjs` may touch its claim fields.
-6. If your work is blocked, record the blocker and stop; do not guess or expand scope.
+1. 閱讀 `../AGENTS.md`，然後 `../CONTEXT.md`。
+2. 閱讀本檔案，然後下方你的角色契約。
+3. 查詢磁碟狀態，絕不依賴記憶：
+   - 所有工作項目：`../_index/work-items.md`
+   - 可挑選的任務：`../_index/ready-tasks.md`
+   - 單一工作項目：`../work-items/ORCA-###/CONTEXT.md` 及其 `stage-log.md`
+4. 只做你的契約與 `../_meta/state-machine.md` 允許的事。若磁碟狀態與聊天內容矛盾，以磁碟為準；回報此矛盾。
+5. 任何狀態變更後執行 `node _tools/work_index.mjs`；若任務已被認領，只有 `_tools/claim_task.mjs` 可碰觸其認領欄位。
+6. 若你的工作受阻，記錄阻礙並停止；不要猜測或擴大範圍。
 
-## Roles
+## 角色
 
-| Role | Contract | Entry condition | Main output |
+| 角色 | 契約 | 進入條件 | 主要輸出 |
 |---|---|---|---|
-| Intake | `intake.md` | a new request/bug arrives | new `ORCA-###` record, triaged and routed to `READY` |
-| Architect | `architect.md` | item in `READY`/`ARCHITECTURE` | `architecture.md`, status `REVIEW` for G1 |
-| Planner | `planner.md` | G1 passed or architecture skipped, item in `READY`/`PLANNING` | `plan.md` + Tasks, status `REVIEW` for G2 |
-| Engineer | `engineer.md` | Tasks in `_index/ready-tasks.md`; review tasks in `REVIEW` | implementation, Task evidence, `development.md` |
-| QA | `qa.md` | items `VALIDATING` | `validation.md`, PASS or FAIL decision |
-| Coordinator | `coordinator.md` | any time | consistent state, promoted gates/Tasks, blockers flagged |
+| 接收 | `intake.md` | 新請求/錯誤送達 | 新的 `ORCA-###` 紀錄，已分診並路由至 `READY` |
+| 架構師 | `architect.md` | 工作項目處於 `READY`/`ARCHITECTURE` | `architecture.md`，狀態 `REVIEW` 等待 G1 |
+| 規劃者 | `planner.md` | G1 通過或架構跳過，工作項目處於 `READY`/`PLANNING` | `plan.md` + 任務，狀態 `REVIEW` 等待 G2 |
+| 工程師 | `engineer.md` | `_index/ready-tasks.md` 中的任務；`REVIEW` 中的審查任務 | 實作、任務證據、`development.md` |
+| QA | `qa.md` | 處於 `VALIDATING` 的項目 | `validation.md`、PASS 或 FAIL 決定 |
+| 協調者 | `coordinator.md` | 任何時間 | 一致狀態、已推進的關卡/任務、標示阻礙 |
 
-Reviewer is not a separate agent type: an Engineer agent other than the implementer
-(or a human) performs the Task review path in `engineer.md`. A single agent must not
-claim and also approve its own Task.
+審查者不是獨立的代理類型：由非實作者的工程師代理（或人類）執行 `engineer.md` 中的任務審查路徑。單一代理不得認領並同時核准自己的任務。
 
-## Shared boundaries
+## 共同界線
 
-- No agent approves a human gate, cancels a Work Item, or changes approved scope.
-- No agent edits product code outside `engineer.md` and an approved Task.
-- No agent edits generated files; rebuild them with the tools.
-- Do not load the whole workspace: a contract plus its named inputs should stay under
-  about 8,000 tokens. Other Work Items are always "do not load".
-- Agent identity format for `--agent`: `<role>-<short-instance-id>` e.g.
-  `engineer-a123`, `engineer-b7f4`, `intake-01`. Use a fresh id per running instance;
-  never reuse another instance's claim token.
+- 沒有代理會核准人類關卡、取消工作項目或變更已核准範圍。
+- 沒有代理會在 `engineer.md` 與已核准任務之外編輯產品程式碼。
+- 沒有代理會編輯產生的檔案；使用工具重建。
+- 不要載入整個工作區：一份契約加上其指定輸入應維持在約 8,000 token 以下。其他工作項目一律「不要載入」。
+- `--agent` 的代理身分格式：`<role>-<short-instance-id>`，例如 `engineer-a123`、`engineer-b7f4`、`intake-01`。每個執行中的實例使用全新 ID；絕不重用其他實例的認領 token。

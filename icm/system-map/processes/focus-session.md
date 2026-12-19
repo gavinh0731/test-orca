@@ -1,7 +1,7 @@
 ---
 type: process
-title: Focus Session
-description: One countdown from start/pause through tick to finish, break handoff and title/sound/toast side effects.
+title: 專注工作階段
+description: 從開始/暫停經過 tick 到完成的單次倒數、休息交接與標題/音效/toast 副作用。
 status: verified
 verified: 2026-12-19
 commit: 29049e7
@@ -9,61 +9,61 @@ consumes: [../COMPONENTS/timer-engine.md, ../COMPONENTS/audio-cue.md]
 produces: [../COMPONENTS/todo-list.md, ../COMPONENTS/persistence.md, ../COMPONENTS/toast.md]
 ---
 
-# Focus Session
+# 專注工作階段
 
-One countdown run: start or resume a mode, tick against a real clock, and on zero hand
-off to the other mode with side effects.
+單次倒數執行：開始或恢復模式、依真實時鐘 tick，並在歸零時
+交接至另一模式並產生副作用。
 
-## Input -> Movement -> Output
+## 輸入 -> 動態 -> 輸出
 
-The user clicks start/pause/reset/skip or a mode button on the timer state
-(`mode`, `remainingMs`, `endAt`, `running`); movement is timestamp-anchored ticking and
-the `finish()` branch; output is updated display/title, a recorded focus count/tomato,
-a chime, a toast and a switched standby mode.
+使用者點擊計時器狀態上的開始/暫停/重設/略過或模式按鈕
+（`mode`、`remainingMs`、`endAt`、`running`）；動態是以時間戳為錨的 ticking 與
+`finish()` 分支；輸出是更新的顯示/標題、記錄的專注次數/番茄、
+提示音、toast 與切換後的待命模式。
 
-## Why this shape
+## 為何如此設計
 
-Intervals throttle in background tabs, so the source of truth is `endAt` and every
-tick recomputes `remainingMs = endAt - Date.now()`; `visibilitychange` forces an
-immediate tick on return (`index.html:609-617`, `index.html:703-706`). `finish()`
-switches to the next mode in standby (`setMode`) rather than auto-starting, leaving the
-user in control (`index.html:686-690`).
+背景分頁中的 interval 會被節流，因此真實來源是 `endAt`，每次
+tick 重新計算 `remainingMs = endAt - Date.now()`；`visibilitychange` 在返回時強制
+立即 tick（`index.html:609-617`、`index.html:703-706`）。`finish()`
+以 `setMode` 切換至下一模式的待命狀態而非自動開始，讓使用者
+保有控制權（`index.html:686-690`）。
 
-## Steps
+## 步驟
 
-1. `startPause()`: on start, ensure audio, reset if needed, set
-   `endAt = Date.now() + remainingMs`, start a 100 ms interval; on pause, compute
-   remaining and clear the interval (`index.html:619-634`).
-2. `tick()`: subtract now from `endAt`; if `<= 0`, call `finish()`; otherwise
-   `updateUI()` redraws time, ring and title (`index.html:592-617`).
-3. `finish()` focus branch: `playFinishSound()`; `focusCount += 1`; if a current todo
-   exists increment its `tomatoes`; save state; re-render todo; build toast and optional
-   "mark done" action; `setMode('break')`; flash title; `showToast` (`index.html:658-688`).
-4. `finish()` break branch: `setMode('focus')`, flash title, show break-end toast
-   (`index.html:690-693`).
-5. `setMode()` clears the timer, stops flashing, sets `mode` and `body.dataset.mode`,
-   resets `remainingMs = totalMs()`, updates UI (`index.html:636-644`).
-6. `reset()` and `skip()` are shortcuts around the same functions
-   (`index.html:646-656`).
+1. `startPause()`：開始時確保音效、必要時重設、設定
+   `endAt = Date.now() + remainingMs`、啟動 100 ms interval；暫停時計算
+   剩餘並清除 interval（`index.html:619-634`）。
+2. `tick()`：從 `endAt` 減去現在時間；若 `<= 0` 呼叫 `finish()`；否則
+   `updateUI()` 重繪時間、圓環與標題（`index.html:592-617`）。
+3. `finish()` 專注分支：`playFinishSound()`；`focusCount += 1`；若存在目前待辦
+   項目則遞增其 `tomatoes`；儲存狀態；重新渲染待辦；建立 toast 與選用
+   「標記完成」動作；`setMode('break')`；閃爍標題；`showToast`（`index.html:658-688`）。
+4. `finish()` 休息分支：`setMode('focus')`、閃爍標題、顯示休息結束 toast
+   （`index.html:690-693`）。
+5. `setMode()` 清除計時器、停止閃爍、設定 `mode` 與 `body.dataset.mode`、
+   重設 `remainingMs = totalMs()`、更新 UI（`index.html:636-644`）。
+6. `reset()` 與 `skip()` 是圍繞相同函式的捷徑
+   （`index.html:646-656`）。
 
-## If you change this
+## 若你變更此項
 
-- **Hits:** timer-engine, persistence (`focusCount` and task `tomatoes` saved),
-  todo-list (render/current item), audio-cue, toast, title-flash inside timer-engine,
-  ui-shell theme; validation `SMOKE-02/03`, `FINISH-01/02`, `TITLE-01`, `AUDIO-01`.
-- **Does not hit:** task add/select/delete handlers, storage key/day scheme, CSS layout.
+- **影響：** timer-engine、persistence（`focusCount` 與任務 `tomatoes` 被儲存）、
+  todo-list（渲染/目前項目）、audio-cue、toast、timer-engine 內的標題閃爍、
+  ui-shell 主題；驗證 `SMOKE-02/03`、`FINISH-01/02`、`TITLE-01`、`AUDIO-01`。
+- **不影響：** 任務新增/選擇/刪除處理常式、儲存鍵/日方案、CSS 版面。
 
-## Surfaces
+## 表面
 
-| Surface | Role |
+| 表面 | 角色 |
 |---|---|
-| timer buttons | starts/stops flow |
-| `visibilitychange` | triggers catch-up tick |
-| `#toastAction` | optional mark-done callback from finish |
+| 計時器按鈕 | 開始/停止流程 |
+| `visibilitychange` | 觸發補上的 tick |
+| `#toastAction` | 來自完成的選用標記完成回呼 |
 
-## See
+## 參見
 
-- Components: [timer-engine](../COMPONENTS/timer-engine.md),
-  [todo-list](../COMPONENTS/todo-list.md), [persistence](../COMPONENTS/persistence.md),
-  [audio-cue](../COMPONENTS/audio-cue.md), [toast](../COMPONENTS/toast.md)
-- Source: `index.html:588-706`
+- 元件：[timer-engine](../COMPONENTS/timer-engine.md)、
+  [todo-list](../COMPONENTS/todo-list.md)、[persistence](../COMPONENTS/persistence.md)、
+  [audio-cue](../COMPONENTS/audio-cue.md)、[toast](../COMPONENTS/toast.md)
+- 原始碼：`index.html:588-706`

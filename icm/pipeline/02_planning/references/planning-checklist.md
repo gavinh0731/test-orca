@@ -1,16 +1,13 @@
-# Planning checklist
+# 規劃檢查清單
 
-Used by Planner before requesting `G2-PLAN`.
+供規劃者在請求 `G2-PLAN` 前使用。
 
-- [ ] Every Work Item `AC-n` maps to at least one Task criterion or validation check.
-- [ ] Each Task is small, independently reviewable, and bounded to approved scope.
-- [ ] `depends_on` references exist, are acyclic, and reflect real data/code order.
-- [ ] `related_components` slugs exist in `system-map/COMPONENTS/`.
-- [ ] Every Task has testable Task-level acceptance criteria, role `engineer`, and a
-      priority.
-- [ ] Validation activities are planned (manual checklist IDs or concrete checks); no
-      Task asks an Engineer to fake a test result.
-- [ ] Files/components expected to change are named from the System Map; no new
-      component or interface appears without approved architecture.
-- [ ] All Tasks start as `TODO`; none are `READY` before the plan is approved.
-- [ ] No product code was changed in this stage.
+- [ ] 每個工作項目 `AC-n` 至少對應到一個任務條件或驗證檢查。
+- [ ] 每個任務小型、可獨立審查，且侷限於已核准範圍。
+- [ ] `depends_on` 參照存在、無循環，且反映實際的資料/程式碼順序。
+- [ ] `related_components` slug 存在於 `system-map/COMPONENTS/`。
+- [ ] 每個任務都有可測試的任務層級驗收條件、角色 `engineer` 與優先順序。
+- [ ] 已規劃驗證活動（手動檢查清單 ID 或具體檢查）；沒有任務要求工程師偽造測試結果。
+- [ ] 預期變更的檔案/元件已依系統地圖具名；未經核准的架構不得出現新元件或介面。
+- [ ] 所有任務一開始都是 `TODO`；計畫核准前沒有任何任務是 `READY`。
+- [ ] 本階段未變更任何產品程式碼。

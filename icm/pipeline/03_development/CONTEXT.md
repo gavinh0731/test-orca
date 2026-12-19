@@ -1,67 +1,47 @@
-# 03_development - implement, integrate, review
+# 03_development - 實作、整合、審查
 
-One job: Engineers claim approved Tasks, change product code within the approved plan,
-and get each Task independently reviewed; the stage closes when all Tasks are DONE and
-the evidence is complete. No Task is claimed by editing a file by hand.
+一項職責：工程師認領已核准的任務，在已核准計畫內變更產品程式碼，並讓每個任務接受獨立審查；當所有任務為 DONE 且證據完整時，階段結束。絕不透過手動編輯檔案來認領任務。
 
-## Inputs
+## 輸入
 
-- Working (this run): `../../_index/ready-tasks.md` (pick a Task)
-- Working (this run): `../../work-items/{ORCA-ID}/tasks/TASK-###.md` (claimed Task)
-- Working (this run): `../../work-items/{ORCA-ID}/CONTEXT.md`, `requirement.md`, `plan.md`
-- Working (this run): `../../work-items/{ORCA-ID}/architecture.md` (if in route)
-- Working (this run): `../../work-items/{ORCA-ID}/approval-log.md` (verify G2)
-- Reference (every run): the Task's `related_components` cards under `../../system-map/COMPONENTS/`
-- Reference (every run): `../../system-map/CHANGE-IMPACT.md`, `../../system-map/INTERFACES.md`
-- Reference (every run): `../../knowledge/coding-standards.md`, `../../knowledge/development-guidelines.md`
-- Reference (every run): `../../knowledge/testing-standards.md`
-- Working (this run): product source at `../../../index.html` (relative to repo root it is `index.html`)
+- 工作中（本次執行）：`../../_index/ready-tasks.md`（挑選任務）
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/tasks/TASK-###.md`（已認領的任務）
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/CONTEXT.md`、`requirement.md`、`plan.md`
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/architecture.md`（若在路由中）
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/approval-log.md`（驗證 G2）
+- 參考（每次執行）：該任務的 `related_components` 卡片，位於 `../../system-map/COMPONENTS/` 下
+- 參考（每次執行）：`../../system-map/CHANGE-IMPACT.md`、`../../system-map/INTERFACES.md`
+- 參考（每次執行）：`../../knowledge/coding-standards.md`、`../../knowledge/development-guidelines.md`
+- 參考（每次執行）：`../../knowledge/testing-standards.md`
+- 工作中（本次執行）：產品原始碼位於 `../../../index.html`（相對於 repo 根目錄為 `index.html`）
 
-Do NOT load: unrelated Work Items, Tasks you did not claim, whole system map, or
-approved documents you are not allowed to edit.
+不要載入：無關的工作項目、你未認領的任務、整份系統地圖，或你不被允許編輯的已核准文件。
 
-## Process
+## 流程
 
-1. Read `_index/ready-tasks.md`; choose a `READY` Task matching your role. If none,
-   stop: report no ready work.
-2. Verify the guard: item is in `DEVELOPMENT`, G2 approval exists, dependencies DONE.
-3. Claim atomically:
+1. 閱讀 `_index/ready-tasks.md`；選擇符合你角色的 `READY` 任務。若沒有，停止：回報無可執行工作。
+2. 驗證前置條件：工作項目位於 `DEVELOPMENT`、G2 核准存在、依賴皆為 DONE。
+3. 原子性認領：
    `node _tools/claim_task.mjs claim ORCA-XXX TASK-YYY --agent <agent-id>`
-   If the command fails, do not work on it; pick another or hand off.
-4. Read the Task, its Work Item records, related System Map cards and knowledge files.
-   If this is a resume, read `## Progress`, `git diff`, and release notes first.
-5. Implement only the Task scope, following approved design and coding standards.
-   If an approved input is wrong or missing, stop and use the change procedure; never
-   silently expand scope or change interfaces.
-6. While working, append concise checkpoints to `## Progress` and renew the lease with
-   `claim_task.mjs heartbeat` before TTL expiry. On interruption another agent must be
-   able to resume from the file.
-7. Run the relevant checks honestly. Fill `## Result` with files changed, commands and
-   actual outputs, tests, limitations and deviations.
-8. Submit for review:
+   若指令失敗，不要進行該任務；挑選其他任務或交接。
+4. 閱讀任務、其工作項目紀錄、相關系統地圖卡片與知識檔案。若為續作，先閱讀 `## Progress`、`git diff` 與發布說明。
+5. 僅實作任務範圍，遵循已核准設計與編碼標準。若已核准的輸入有誤或缺少，停止並使用變更程序；絕不悄悄擴大範圍或變更介面。
+6. 工作期間，在 `## Progress` 附加簡明檢查點，並在 TTL 到期前以 `claim_task.mjs heartbeat` 續訂租約。中斷時，另一位代理必須能從檔案續作。
+7. 誠實執行相關檢查。在 `## Result` 填入變更的檔案、指令與實際輸出、測試、限制與偏差。
+8. 提交審查：
    `node _tools/claim_task.mjs release ORCA-XXX TASK-YYY --agent <id> --token <token> --status REVIEW`
-   If blocked: release with `--status BLOCKED --note "<blocker; owner; next action>"`.
-9. Review path (a different agent from the implementer): inspect the diff, Task
-   Result, approved plan and standards. Write `reviewed_by`, `review_result` and
-   `## Review`. On pass set `DONE`; on `changes_requested` set status `READY`,
-   `assignee: null`, keep findings in `## Progress`, and notify Coordinator.
-10. When all Tasks are `DONE`, write `development.md` from
-    `_templates/records/development.md` (summary, files, Task index, checks, review
-    results, deviations). Coordinator then advances the Work Item to `VALIDATION` /
-    `VALIDATING` and rebuilds indexes.
+   若受阻：以 `--status BLOCKED --note "<blocker; owner; next action>"` 釋放。
+9. 審查路徑（由非實作者的代理執行）：檢查 diff、任務 Result、已核准計畫與標準。寫入 `reviewed_by`、`review_result` 與 `## Review`。通過時設為 `DONE`；`changes_requested` 時將狀態設為 `READY`、`assignee: null`，將發現保留在 `## Progress`，並通知協調者。
+10. 當所有任務為 `DONE`，依 `_templates/records/development.md` 撰寫 `development.md`（摘要、檔案、任務索引、檢查、審查結果、偏差）。接著協調者將工作項目推進至 `VALIDATION` / `VALIDATING` 並重建索引。
 
-## Outputs
+## 輸出
 
-- product code changes (only approved scope)
-- per-Task `## Progress`, `## Result`, `## Review` and statuses in `tasks/TASK-###.md`
-- `development.md` at stage close
-- updated Work Item status/stage and `stage-log.md` entries
-- claim locks removed except while a Task is actively `IN_PROGRESS`
+- 產品程式碼變更（僅限已核准範圍）
+- 各任務的 `## Progress`、`## Result`、`## Review` 及 `tasks/TASK-###.md` 中的狀態
+- 階段結束時的 `development.md`
+- 更新後的工作項目狀態/階段與 `stage-log.md` 條目
+- 已移除認領鎖，除非任務正處於 `IN_PROGRESS`
 
-## Check
+## 檢查
 
-Exit check (no new human gate): every Task is `DONE`; every `DONE` Task has
-`reviewed_by != assignee`, `review_result: pass`, `## Result` evidence, and a review
-note; `development.md` lists files/checks honestly; `node _tools/work_index.mjs --check`
-passes. Only the Coordinator moves the item to `VALIDATION`. If a defect is found
-later, QA returns it here; QA never edits code.
+退出檢查（無新增人類關卡）：每個任務為 `DONE`；每個 `DONE` 任務都有 `reviewed_by != assignee`、`review_result: pass`、`## Result` 證據與審查註記；`development.md` 誠實列出檔案/檢查；`node _tools/work_index.mjs --check` 通過。只有協調者可將工作項目移至 `VALIDATION`。若之後發現缺陷，QA 會將其退回此處；QA 絕不編輯程式碼。

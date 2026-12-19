@@ -1,47 +1,47 @@
-# Validation & Closure - ORCA-XXX
+# 驗證與結案 - ORCA-XXX
 
-- Version: v1
-- Requirement: `requirement.md`
-- Plan: `plan.md` v1
-- Executed by: QA
-- Date:
+- 版本：v1
+- 需求：`requirement.md`
+- 計畫：`plan.md` v1
+- 執行者：QA
+- 日期：
 
-## 1. Verification Summary
+## 1. 驗證摘要
 
-{What was verified, how, against which approved criteria.}
+{驗證了什麼、如何驗證、依據哪些核准條件。}
 
-## 2. Acceptance Criteria Results
+## 2. 驗收條件結果
 
-| Criterion | Method / check ID | Result | Evidence |
+| 條件 | 方法／檢查 ID | 結果 | 證據 |
 |---|---|---|---|
 | AC-1 | | PASS / FAIL / BLOCKED / NOT TESTED | |
 
-Every Work Item AC gets a result. Untested items are `NOT TESTED`, never PASS.
+每個工作項驗收條件都必須有結果。未測試的項目為 `NOT TESTED`，絕不可為 PASS。
 
-## 3. Checks Run
+## 3. 已執行的檢查
 
-| Check | Command / manual step | Actual output / observation | Result |
+| 檢查 | 指令／手動步驟 | 實際輸出／觀察 | 結果 |
 |---|---|---|---|
 
-## 4. Defects
+## 4. 缺陷
 
-| ID | Severity | Reproduction | Expected | Actual | Related AC | Status |
+| ID | 嚴重度 | 重現步驟 | 預期 | 實際 | 相關驗收條件 | 狀態 |
 |---|---|---|---|---|---|---|
 
-No defects: state "None found".
+沒有缺陷：註明「未發現」。
 
-## 5. Residual Risks and Untested Areas
+## 5. 殘餘風險與未測試範圍
 
-- {what remains uncertain and why}
+- {何者仍不確定及其原因}
 
-## 6. Scope Integrity
+## 6. 範圍完整性
 
-- Files changed match approved plan/architecture: yes / no, explain
-- Unapproved scope or contract changes found: none / list
+- 變更的檔案符合核准的計畫／架構：是／否，請說明
+- 發現未經核准的範圍或契約變更：無／列出
 
 ## 7. QA Recommendation
 
 `PASS` / `CONDITIONAL PASS` / `FAIL`
 
-{One short paragraph justifying the recommendation. A FAIL returns the item to
-DEVELOPMENT; a PASS waits at REVIEW for `G3-CLOSURE` human approval.}
+{以一段簡短文字說明此建議的理由。FAIL 會將項目退回 DEVELOPMENT；
+PASS 則留在 REVIEW，等待 `G3-CLOSURE` 人類核准。}

@@ -1,54 +1,53 @@
-# Architecture rules
+# 架構規則
 
-Rules for designing changes to Orca. System facts live in `../system-map/`; this file
-is the decision guidance that cites it.
+設計 Orca 變更的規則。系統事實位於 `../system-map/`；本檔案
+是引用它的決策指引。
 
-## Invariants to preserve unless the approved architecture changes them
+## 除非已核准的架構變更它們，否則應保留的不變式
 
-1. **Static single-file client app.** No backend, account system, network request,
-   build step, package manager, or release/deployment stage exists. Introducing any of
-   these is an architecture change requiring `G1-ARCHITECTURE` and a change proposal
-   after approval.
-2. **Browser-local state.** The only durable state is the per-day localStorage
-   snapshot (`../system-map/INTERFACES.md` §1). Any change to its key or shape must
-   state old-data handling (normalize, fallback, or explicit migration) and the
-   compatibility impact in `architecture.md`.
-3. **Manual validation only until tooling exists.** There is no automated test suite.
-   Design must name concrete checks from
-   `../pipeline/04_validation/references/manual-test-checklist.md`; do not assume a
-   test command exists. Adding test tooling is itself an architecture decision.
-4. **Smallest change.** Prefer the smallest design inside the existing file over a new
-   framework, abstraction, or file. Logical components in `../system-map/COMPONENTS/`
-   are not module boundaries; do not create modules unless justified.
-5. **No silent interface change.** DOM ids, `data-action` attributes, `body[data-mode]`,
-   and the storage snapshot are contracts; changing one requires updating
-   `INTERFACES.md` and every affected component card as part of the plan.
+1. **靜態單檔用戶端應用程式。** 沒有後端、帳號系統、網路請求、
+   建置步驟、套件管理器或發布／部署階段。引入任何一項
+   都是架構變更，需要 `G1-ARCHITECTURE`，且在核准後需要變更提案。
+2. **瀏覽器本機狀態。** 唯一持久狀態是每日 localStorage
+   快照（`../system-map/INTERFACES.md` §1）。對其鍵或結構的任何變更必須
+   在 `architecture.md` 中說明舊資料處理方式（正規化、回退或明確遷移）與
+   相容性影響。
+3. **在工具存在前僅手動驗證。** 沒有自動化測試套件。
+   設計必須指名來自
+   `../pipeline/04_validation/references/manual-test-checklist.md` 的具體檢查；不要假設
+   測試命令存在。新增測試工具本身即為架構決定。
+4. **最小變更。** 優先採用現有檔案內的最小設計，而非新
+   框架、抽象或檔案。`../system-map/COMPONENTS/` 中的邏輯元件
+   不是模組邊界；除非有正當理由，不要建立模組。
+5. **不得默默變更介面。** DOM id、`data-action` 屬性、`body[data-mode]`
+   與儲存快照是契約；變更其中一項需要在計畫中更新
+   `INTERFACES.md` 與每個受影響的元件卡片。
 
-## Impact analysis is mandatory
+## 影響分析為強制要求
 
-- Every architecture text must start from `../system-map/CHANGE-IMPACT.md` and the
-  affected component cards; cite real `index.html:NN` lines. If a fact is not in the
-  map or source, label `UNKNOWN` / `NEEDS_ANALYSIS`, never invent a component.
-- List System Map files to update after implementation. A change whose map citations
-  go stale is incomplete work.
-- When route `LITE` applies, the impact analysis and test strategy are still required;
-  only the long design/alternatives may be shortened.
+- 每份架構文字都必須從 `../system-map/CHANGE-IMPACT.md` 與
+  受影響的元件卡片開始；引用真實的 `index.html:NN` 行。若事實不在
+  系統地圖或原始碼中，標示 `UNKNOWN` / `NEEDS_ANALYSIS`，絕不發明元件。
+- 列出實作後要更新的系統地圖檔案。系統地圖引用
+  變陳舊的變更是未完成的工作。
+- 當路由為 `LITE` 時，影響分析與測試策略仍為必要；
+  只有冗長的設計／替代方案可以縮短。
 
-## Routing and change control
+## 路由與變更控制
 
-- Routing rules live in `../pipeline/CONTEXT.md`; any non-rule route or later change
-  needs `ROUTE-EXCEPTION`/`SCOPE-CHANGE` human approval in `approval-log.md`.
-- After `G1-ARCHITECTURE` or `G2-PLAN` approval, never overwrite an approved document
-  silently; follow `../_meta/approval-and-change.md`.
-- Human gates (`G1-ARCHITECTURE`, `G2-PLAN`, `G3-CLOSURE`) cannot be waived by an
-  agent; no architecture may assume deployment or production actions.
-- Unknowns that block a design become a recorded question/blocker, not an assumption
-  presented as approved.
+- 路由規則位於 `../pipeline/CONTEXT.md`；任何非規則的路由或後續變更
+  需要 `approval-log.md` 中的 `ROUTE-EXCEPTION`／`SCOPE-CHANGE` 人類核准。
+- 在 `G1-ARCHITECTURE` 或 `G2-PLAN` 核准後，絕不默默覆寫已核准文件；
+  遵循 `../_meta/approval-and-change.md`。
+- 代理不得豁免人類關卡（`G1-ARCHITECTURE`、`G2-PLAN`、`G3-CLOSURE`）；
+  任何架構不得假設部署或生產環境動作。
+- 阻礙設計的未知事項成為已記錄的問題／阻礙，而非
+  當作已核准的假設呈現。
 
-## Scope boundaries
+## 範圍界線
 
-- No project initiation, release, deployment, maintenance or product-lifecycle work is
-  created for a change; every new requirement or bug is a new `ORCA-###` Work Item.
-- Do not copy reusable standards into a Work Item; link to this bundle.
-- Keep one home per fact: system facts in the map, standards here, decisions in the
-  Work Item.
+- 不為變更建立專案啟動、發布、部署、維護或產品生命週期工作；
+  每個新需求或缺陷都是新的 `ORCA-###` 工作項目。
+- 不將可重複使用的標準複製到工作項目中；連結至此知識包。
+- 每個事實維持一個歸屬位置：系統事實在地圖，標準在這裡，決定在
+  工作項目。
