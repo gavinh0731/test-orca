@@ -14,7 +14,6 @@
 | 項目 | 觀察到的狀態 |
 |---|---|
 | 產品原始碼 | 僅追蹤 `index.html`；靜態 Pomodoro 計時器 + 每日待辦清單，內嵌 CSS/JS，`localStorage` 持久化，無建置、無套件、無網路呼叫 |
-| 既有的根工作流程 | 未追蹤的 `AGENTS.md`、`.opencode/`、`docs/tasks/` - 位於 `icm/` 之外，保持不動 |
 | 執行環境 | 存在 Node.js `v26.14.0`；未安裝 Python |
 | 倉庫狀態 | 未追蹤的根工作流程檔案加上新的 `icm/`；已追蹤的 `index.html` 在 `29049e7` 未修改 |
 
@@ -346,7 +345,7 @@ ICM skill 的預設輔助工具是 Python；此環境有 Node.js `v26.14.0` 且�
 
 | # | 問題／風險 | 狀態 | 目前處理／所需決定 |
 |---|---|---|---|
-| Q1 | 根工作流程（`AGENTS.md`、`.opencode/`、`docs/tasks/`）與 `icm/` 共存；根 `AGENTS.md` 目前描述不同的五代理工作流程。 | **Open** | `icm/` 自給自足且未動；擁有者必須決定根 `AGENTS.md` 應指向 `icm/`、取代舊工作流程，或保持分離。 |
+| Q1 | 根工作流程（`AGENTS.md`、`.opencode/`、`docs/tasks/`）與 `icm/` 共存；根 `AGENTS.md` 目前描述不同的五代理工作流程。 | **Resolved (2026-12-19)** | 擁有者指示根 `AGENTS.md` 改為指向 `icm/` 並刪除 `docs/tasks/`；`.opencode/` 的代理與命令已轉接 ICM，ICM 成為唯一工作流程。 |
 | Q2 | `index.html` 沒有自動化瀏覽器／UI 測試工具。 | **Open** | 驗證是透過 `manual-test-checklist.md` 的手動瀏覽器證據；擁有者日後可新增瀏覽器測試工具，那也會成為新的系統地圖相依性。 |
 | Q3 | 邏輯元件不是強制的程式碼模組；單一 IIFE 可能跨越邊界。 | **Residual** | 卡片引用確切行號與「未觸及」邊界；影響檢查依賴行引用，而非 import。 |
 | Q4 | 檔案系統租約不是交易式資料庫。鎖 JSON 與任務／工作項目檔案為循序寫入；寫入之間崩潰，或心跳與過期接管競爭，可能需要手動修復。 | **Residual** | 鎖建立是獨占的（`wx`）；釋放時在移除鎖之前先更新任務；舊 token 被隔離；`work_index --check` 揭露不一致。同時發生的心跳／接管交錯未進行壓力測試。 |

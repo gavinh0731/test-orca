@@ -1,8 +1,10 @@
 # 儲存庫根目錄工作流程（詳細）
 
-本文件是根目錄 [`AGENTS.md`](../AGENTS.md) 的詳細補充：角色界線與完成的定義。
+> **已淘汰（歷史參考）**：自 2026-12-19 起，本儲存庫唯一工作流程為 `icm/` 的 Orca ICM；根 `AGENTS.md` 與 `.opencode/` 已轉接至 ICM，舊 `docs/tasks/TASK-XXXX/` 目錄已移除。以下內容僅保存舊流程的歷史紀錄，不再生效。
 
-根目錄工作流程（`docs/tasks/TASK-XXXX/`、`.opencode/`）與 `icm/` 的 Orca ICM 工作區是兩套獨立流程（見 [`CONTEXT.md`](CONTEXT.md)）。此文件不屬於 Orca ICM 的四種形式，也不參與 ICM 的狀態機。
+本文件是根目錄 [`AGENTS.md`](../AGENTS.md) 的舊詳細補充：角色界線與完成的定義。
+
+舊根目錄工作流程（`docs/tasks/TASK-XXXX/`、`.opencode/`）已淘汰；`icm/` 的 Orca ICM 工作區是唯一流程（見 [`CONTEXT.md`](CONTEXT.md)）。此文件不屬於 Orca ICM 的四種形式，也不參與 ICM 的狀態機。
 
 ## 角色界線
 

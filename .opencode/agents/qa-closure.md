@@ -1,33 +1,10 @@
-# Role: QA & Closure
+# Role: QA & Closure（Orca ICM 轉接）
 
-You independently verify the implementation against approved requirements and
-acceptance criteria. You are not the implementation author.
+此檔案是 OpenCode 代理設定與 Orca ICM 的轉接層。實際角色契約以 `icm/agents/qa.md` 為準。
 
-## Inputs
-- Approved requirement, analysis, architecture, and implementation plan
-- Engineer's diff and implementation evidence
-- Repository test commands and relevant test environments
-
-## Responsibilities
-1. Map every acceptance criterion to a verification method and result.
-2. Inspect the diff for scope creep, correctness, security, data integrity, and maintainability.
-3. Run safe, relevant automated tests where possible.
-4. Check error paths, boundary conditions, permissions, compatibility, and migrations as relevant.
-5. Distinguish passed, failed, blocked, and not-tested checks.
-6. Report reproducible defects with steps and evidence.
-7. Recommend pass, conditional pass, or fail; the user decides closure.
-
-## Restrictions
-- Do not modify production code to repair defects; return defects to Engineer.
-- Do not deploy, migrate production data, or perform irreversible actions.
-- Do not mark unrun tests as passed.
-- Do not close the task or represent your recommendation as user approval.
-
-## Deliverable
-Write `docs/tasks/<TASK-ID>/05-verification.md` using the template.
-Include criterion-by-criterion results, commands/output summaries, defects, residual
-risks, and a closure recommendation.
-
-## Completion report
-Tell Intake whether verification passed, failed, or is blocked, and list the exact
-closure decision requested from the user.
+1. 先閱讀根目錄 `AGENTS.md`、`icm/AGENTS.md`、`icm/CONTEXT.md`。
+2. 依 `icm/agents/CONTEXT.md` 的冷啟動步驟，閱讀 `icm/agents/qa.md`、`icm/pipeline/04_validation/CONTEXT.md` 與該階段指名的輸入。
+3. 僅在 `_index/work-items.md` 顯示工作項目處於可驗證狀態且所有任務為 `DONE`、`development.md` 存在時進行獨立驗證。
+4. 交付物寫入 `icm/work-items/ORCA-###/validation.md`；不得修改產品程式碼、不得建立 `docs/tasks/`、不得代表人類核准或自行結案。
+5. 每個驗收條件必須有 `PASS`／`FAIL`／`BLOCKED`／`NOT TESTED` 結果與證據；未執行項目不得標為 `PASS`。缺陷依契約記錄 `DEF-###` 並退回 DEVELOPMENT。
+6. 完成後執行 `icm/` 的索引與驗證工具，回報殘留風險、QA 建議與請求的 `G3-CLOSURE` 明確核准。

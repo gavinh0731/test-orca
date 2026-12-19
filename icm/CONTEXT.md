@@ -29,9 +29,9 @@ Umbrella 與 Context 地圖在此階段刻意不建立。
 - 產生的索引（`_index/`、`_index.md`）由 `node _tools/work_index.mjs` 與 `node _tools/index.mjs <folder>` 重建；絕不手動編輯它們。
 - 階段交付物在其檔案存在於工作項目資料夾時存在；人類關卡只在其核准項目進入 `approval-log.md` 後存在。
 
-## 此儲存庫中的兩種不同工作流程
+## 單一工作流程
 
-儲存庫根目錄有其既有的 `AGENTS.md` / `.opencode/` / `docs/tasks/` 工作流程。此 `icm/` 工作區是分開且自成一體的；其中沒有任何東西會變更那些檔案（`root-workflow.md` 僅保存根目錄流程的詳細角色界線與完成定義）。在此處理工作項目的代理遵循 `icm/AGENTS.md` 與 `icm/agents/CONTEXT.md`。整合是 `DESIGN.md` 中的開放決策。
+自 2026-12-19 起，根目錄 `AGENTS.md` 與 `.opencode/` 的代理及命令設定皆指向此 `icm/` 工作區；舊 `docs/tasks/TASK-XXXX/` 流程與目錄已依使用者指示移除（歷史文件可自 git 提交 `4f428f7` 查閱）。`root-workflow.md` 僅保留為已淘汰流程的歷史參考，不再生效。處理工作項目的代理一律遵循 `icm/AGENTS.md`、`icm/CONTEXT.md` 與 `icm/agents/CONTEXT.md`。決策紀錄見 `DESIGN.md` Q1。
 
 ## 命令（從 `icm/` 執行）
 
