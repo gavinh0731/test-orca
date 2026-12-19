@@ -1,7 +1,7 @@
 ---
 type: component
-title: Persistence
-description: Per-day localStorage snapshot keyed by local date, with guarded load and best-effort save.
+title: 持久化
+description: 以本地日期為鍵的每日 localStorage 快照，具守護式載入與盡力儲存。
 cluster: data
 universe: live
 status: verified
@@ -10,56 +10,56 @@ commit: 29049e7
 source: index.html
 ---
 
-# Persistence
+# 持久化
 
-The only durable state: one `localStorage` JSON snapshot per local calendar day under
-`pomodoro-day-YYYY-MM-DD` (`index.html:420-426`, `index.html:455-473`).
+唯一持久狀態：每個本地日曆日一份 `localStorage` JSON 快照，存於
+`pomodoro-day-YYYY-MM-DD`（`index.html:420-426`、`index.html:455-473`）。
 
-## Why this shape
+## 為何如此設計
 
-The storage key is computed once at page load from the local date; the snapshot holds
-`{ tasks, currentId, focusCount }` (`index.html:455-475`). Loading tolerates missing
-or corrupt JSON and only requires `Array.isArray(parsed.tasks)`
-(`index.html:455-470`); saving is best-effort and swallows quota errors
-(`index.html:471-473`). This makes the app safe to open from `file://` with no backend,
-at the cost of a fixed day scope and last-writer-wins cross-tab behavior.
+儲存鍵在頁面載入時依本地日期計算一次；快照保存
+`{ tasks, currentId, focusCount }`（`index.html:455-475`）。載入容忍缺少
+或損壞的 JSON，且僅要求 `Array.isArray(parsed.tasks)`
+（`index.html:455-470`）；儲存為盡力而為並吞掉配額錯誤
+（`index.html:471-473`）。這讓應用程式可安全從 `file://` 開啟而無需
+後端，代價是固定的日範圍與跨分頁的最後寫入者勝出行為。
 
-## Shape
+## 形狀
 
-- Key: `'pomodoro-day-' + todayKey()` where `todayKey()` formats local `YYYY-MM-DD`
-  (`index.html:420-426`).
-- Load: `loadState()` returns a default `{tasks: [], currentId: null, focusCount: 0}`
-  on missing/invalid data (`index.html:455-470`).
-- Save: `saveState()` writes `JSON.stringify(state)` (`index.html:471-473`).
-- Runtime state: `state` initialized from `loadState()` (`index.html:475`).
-- What is *not* saved: `mode`, `remainingMs`, `endAt`, `running` — a reload restarts
-  the timer at focus `25:00` but keeps tasks/current item/focus count.
+- 鍵：`'pomodoro-day-' + todayKey()`，其中 `todayKey()` 格式化本地 `YYYY-MM-DD`
+  （`index.html:420-426`）。
+- 載入：`loadState()` 在缺少/無效資料時回傳預設 `{tasks: [], currentId: null, focusCount: 0}`
+  （`index.html:455-470`）。
+- 儲存：`saveState()` 寫入 `JSON.stringify(state)`（`index.html:471-473`）。
+- 執行期狀態：`state` 由 `loadState()` 初始化（`index.html:475`）。
+- *不*儲存的內容：`mode`、`remainingMs`、`endAt`、`running` — 重新載入會讓
+  計時器以專注 `25:00` 重新開始，但保留任務/目前項目/專注次數。
 
-## Connected to
+## 連接關係
 
-- **uses:** browser `localStorage`; `todayKey()`/`Date`.
-- **used by:** [todo-list](todo-list.md) (all mutations call `saveState`),
-  [timer-engine](timer-engine.md) (`finish()` increments `focusCount` and saves,
-  `index.html:664-668`), initialization `index.html:830-834`.
+- **使用：** 瀏覽器 `localStorage`；`todayKey()`/`Date`。
+- **被使用於：** [todo-list](todo-list.md)（所有變更呼叫 `saveState`）、
+  [timer-engine](timer-engine.md)（`finish()` 遞增 `focusCount` 並儲存，
+  `index.html:664-668`）、初始化 `index.html:830-834`。
 
-## If you change this
+## 若你變更此項
 
-- **Hits:** every existing user's saved data (old keys/shape); [todo-list](todo-list.md)
-  for field compatibility; [timer-engine](timer-engine.md) for `focusCount`;
-  `INTERFACES.md`; validation `PERSIST-01..03`, `DAY-01`; cross-tab behavior (no
-  `storage` listener exists).
-- **Does not hit:** [audio-cue](audio-cue.md), [toast](toast.md), or the timer
-  countdown math unless you also change how `state` initializes.
+- **影響：** 每個既有使用者的已儲存資料（舊鍵/形狀）；[todo-list](todo-list.md)
+  的欄位相容性；[timer-engine](timer-engine.md) 的 `focusCount`；
+  `INTERFACES.md`；驗證 `PERSIST-01..03`、`DAY-01`；跨分頁行為（不存在
+  `storage` 監聽器）。
+- **不影響：** [audio-cue](audio-cue.md)、[toast](toast.md)，或計時器
+  倒數數學，除非你也變更 `state` 的初始化方式。
 
-## Surfaces
+## 表面
 
-| Surface | Role |
+| 表面 | 角色 |
 |---|---|
-| `window.localStorage['pomodoro-day-YYYY-MM-DD']` | reads/writes JSON snapshot |
-| Local system date | determines key each page load |
-| Browser tabs sharing origin | unsynchronized writers (last write wins) |
+| `window.localStorage['pomodoro-day-YYYY-MM-DD']` | 讀/寫 JSON 快照 |
+| 本地系統日期 | 決定每次頁面載入的鍵 |
+| 共用來源的瀏覽器分頁 | 未同步的寫入者（最後寫入勝出） |
 
-## See
+## 參見
 
-- Source: `index.html:420-426`, `index.html:455-475`, `index.html:830-834`
-- Flow: [state-persistence](../processes/state-persistence.md)
+- 原始碼：`index.html:420-426`、`index.html:455-475`、`index.html:830-834`
+- 流程：[state-persistence](../processes/state-persistence.md)

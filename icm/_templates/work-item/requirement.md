@@ -1,43 +1,43 @@
-# Requirement - ORCA-XXX
+# 需求 - ORCA-XXX
 
-- Work Item:
-- Type: FEATURE / BUG / IMPROVEMENT
-- Requester:
-- Date:
-- Source / reference:
+- 工作項目：
+- 類型：FEATURE / BUG / IMPROVEMENT
+- 請求者：
+- 日期：
+- 來源／參考：
 
-## Problem / Background
+## 問題／背景
 
-{What is wrong or missing today; for a BUG: steps to reproduce, expected vs actual.}
+{目前有什麼錯誤或缺少什麼；若為 BUG：重現步驟、預期與實際。}
 
-## Expected Behavior
+## 預期行為
 
-{Observable outcome for the user, not an implementation prescription.}
+{對使用者可觀察的結果，而非實作指示。}
 
-## Scope
+## 範圍
 
-### In Scope
+### 範圍內
 
-- {bounded items}
+- {有界的項目}
 
-### Out of Scope
+### 範圍外
 
-- {explicit exclusions}
+- {明確排除}
 
-## Constraints
+## 限制
 
-- Technical: {must respect existing single-file static app unless design says otherwise}
-- Compatibility: {localStorage data, UI behavior, browser assumptions}
-- Security: {no secrets; untrusted text stays text}
-- Operational: {no build/deploy step exists; no production deploy}
+- 技術：{必須尊重既有的單檔靜態應用程式，除非設計另有規定}
+- 相容性：{localStorage 資料、UI 行為、瀏覽器假設}
+- 安全性：{不得含密鑰；不受信任的文字維持為文字}
+- 營運：{沒有建置／部署步驟；沒有正式環境部署}
 
 ## Acceptance Criteria
 
-Each criterion is testable and referenced by ID from `plan.md` and `validation.md`.
+每個條件均可測試，並由 `plan.md` 與 `validation.md` 以 ID 參照。
 
-- [ ] **AC-1** Given ..., when ..., then ...
+- [ ] **AC-1** 給定 ...，當 ...，則 ...
 - [ ] **AC-2** ...
 
-## Open Questions from Requester
+## 請求者的待解問題
 
-- {none}
+- {無}

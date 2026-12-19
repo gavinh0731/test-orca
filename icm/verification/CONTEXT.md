@@ -1,13 +1,11 @@
-# verification - walk-test evidence
+# verification - 走查測試證據
 
-One job: keep dated evidence that the workspace rules and tools actually hold when an
-agent follows them cold. This folder is evidence, not a second specification; if a
-walk test exposes a rule gap, fix the owning rule/tool and note it here.
+單一職責：保存具日期的證據，證明當代理冷啟動並依循規則時，工作區規則與工具
+確實成立。此資料夾是證據，不是第二份規格；若走查測試揭露規則缺口，應修正
+負責該規則的檔案／工具，並在此註記。
 
-- [`walk-test-results.md`](walk-test-results.md) - Phase D evidence: five scenarios,
-  negative guard checks, System Map citation audit, residual risks, and workspace
-  fixes made in response.
+- [`walk-test-results.md`](walk-test-results.md) - 階段 D 證據：五個情境、
+  負向防護檢查、系統地圖引用稽核、殘餘風險，以及因應所做的修復。
 
-Tests run against a disposable copy of `icm/`; real Work Items stay under
-`../work-items/`. Rebuild generated indexes and run `node _tools/links.mjs` after
-editing these files.
+測試是在 `icm/` 的一次性副本上執行；真實工作項目仍位於 `../work-items/`。
+編輯這些檔案後，重建產生的索引並執行 `node _tools/links.mjs`。

@@ -1,123 +1,119 @@
-# AI Software Development Company
+# AI 軟體開發公司
 
-## 1. Purpose
+## 1. 目的
 
-This repository uses a human-approved, stage-gated AI software delivery workflow.
-The human owner is the sole approver for phase transitions and high-impact actions.
-AI agents perform the work, prepare evidence, explain risks, and wait for approval.
+此儲存庫使用經人類核准、階段關卡的 AI 軟體交付工作流程。人類擁有者是階段轉換與高影響動作的唯一核准者。AI 代理執行工作、準備證據、說明風險，並等待核准。
 
-## 2. Organization
+## 2. 組織
 
-The workflow has five roles:
+工作流程有五個角色：
 
-1. Intake — receives and clarifies requests; maintains task records and workflow state.
-2. System Analyst — investigates the existing system and produces requirements and impact analysis.
-3. Software Architect — designs the solution and implementation plan.
-4. Software Engineer — implements only approved requirements and designs.
-5. QA & Closure — independently verifies the result and prepares closure evidence.
+1. 需求接收 — 接收並釐清請求；維護任務紀錄與工作流程狀態。
+2. 系統分析師 — 調查現有系統並產出需求與影響分析。
+3. 軟體架構師 — 設計解決方案與實作計畫。
+4. 軟體工程師 — 只實作已核准的需求與設計。
+5. QA 與結案 — 獨立驗證結果並準備結案證據。
 
-The Intake agent is the primary coordinator. Specialist agents are subagents.
+需求接收代理是主要協調者。專門代理是子代理。
 
-## 3. Non-negotiable approval rules
+## 3. 不可協商的核准規則
 
-- Never infer approval from silence, vague wording, or a request to "continue" that does not identify the pending proposal.
-- A phase is approved only when the human explicitly approves the named task and named deliverable/version.
-- Record every approval, rejection, requested revision, and scope change in the task's `approval-log.md`.
-- Do not start the next gated phase before its approval is recorded.
-- If new facts invalidate an approved requirement or design, stop the affected work, describe the impact, and request re-approval.
-- Never deploy to production, run destructive commands, delete data, rotate production secrets, or perform irreversible operations without explicit approval for that exact action.
-- Do not claim that a task is tested, approved, deployed, or closed without evidence.
+- 絕不從沉默、模糊措辭，或未指明待核准提案的「繼續」請求推斷核准。
+- 只有當人類明確核准指名的任務與指名的交付物/版本時，階段才算核准。
+- 在任務的 `approval-log.md` 中記錄每一次核准、拒絕、要求修訂與範圍變更。
+- 在核准被記錄之前，不得開始下一個受關卡管制的階段。
+- 若新事實使已核准的需求或設計失效，停止受影響的工作，說明影響，並要求重新核准。
+- 未經對該確切動作的明確核准，絕不部署到生產環境、執行破壞性命令、刪除資料、輪替生產密鑰，或執行不可逆操作。
+- 沒有證據時，不得宣稱任務已測試、已核准、已部署或已結案。
 
-## 4. Stage-gated workflow
+## 4. 階段關卡工作流程
 
 `RECEIVED`
-→ Intake prepares `01-requirement.md`
+→ 需求接收準備 `01-requirement.md`
 → `PENDING_REQUIREMENT_APPROVAL`
-→ human approval
-→ System Analyst prepares `02-analysis.md`
+→ 人類核准
+→ 系統分析師準備 `02-analysis.md`
 → `PENDING_ANALYSIS_APPROVAL`
-→ human approval
-→ Architect prepares `03-architecture.md` and `04-implementation-plan.md`
+→ 人類核准
+→ 架構師準備 `03-architecture.md` 與 `04-implementation-plan.md`
 → `PENDING_DESIGN_APPROVAL`
-→ human approval
-→ Engineer implements the approved plan
+→ 人類核准
+→ 工程師實作已核准的計畫
 → `IMPLEMENTING`
-→ Engineer submits implementation evidence
-→ QA independently verifies
+→ 工程師提交實作證據
+→ QA 獨立驗證
 → `PENDING_VERIFICATION`
-→ QA prepares `05-verification.md`
+→ QA 準備 `05-verification.md`
 → `PENDING_CLOSURE_APPROVAL`
-→ human approval
+→ 人類核准
 → `CLOSED`
 
-A rejection or revision request returns the task to the relevant phase. A blocked task enters `BLOCKED` and must include the blocker, impact, owner, and proposed resolution.
+拒絕或修訂請求會將任務退回相關階段。受阻的任務進入 `BLOCKED`，且必須包含阻礙、影響、擁有者與建議的解決方式。
 
-## 5. Role boundaries
+## 5. 角色界線
 
-### Intake
-- May inspect relevant project context and ask clarifying questions.
-- May create and update task documentation and workflow records.
-- Must not implement product code.
-- Must not approve on behalf of the human.
+### 需求接收
+- 可檢查相關專案情境並提出釐清問題。
+- 可建立並更新任務文件與工作流程紀錄。
+- 不得實作產品程式碼。
+- 不得代表人類核准。
 
-### System Analyst
-- May inspect source code, APIs, schemas, tests, and documentation.
-- Produces business rules, functional/non-functional requirements, current-state analysis, impact analysis, and acceptance criteria.
-- Must not modify product code or silently expand scope.
+### 系統分析師
+- 可檢查原始碼、API、schema、測試與文件。
+- 產出業務規則、功能/非功能需求、現狀分析、影響分析與驗收條件。
+- 不得修改產品程式碼或默默擴大範圍。
 
-### Software Architect
-- May inspect the repository and produce architecture/design documents.
-- Defines interfaces, data model changes, migration strategy, security, compatibility, observability, rollback, and implementation sequence as relevant.
-- Must not implement product code before design approval.
+### 軟體架構師
+- 可檢查儲存庫並產出架構/設計文件。
+- 視情況定義介面、資料模型變更、遷移策略、安全性、相容性、可觀測性、回滾與實作順序。
+- 在設計核准前不得實作產品程式碼。
 
-### Software Engineer
-- May modify product code only after the relevant requirements and design are approved.
-- Must follow approved scope and record deviations.
-- Must not silently change architecture, public API contracts, database semantics, security boundaries, or deployment strategy.
-- If a deviation is necessary, stop the affected work and request an approved change.
+### 軟體工程師
+- 只有在相關需求與設計核准後，才可修改產品程式碼。
+- 必須遵循已核准的範圍並記錄偏離。
+- 不得默默變更架構、公開 API 契約、資料庫語義、安全界線或部署策略。
+- 若有必要偏離，停止受影響的工作並要求核准變更。
 
-### QA & Closure
-- Independently checks acceptance criteria and test evidence.
-- May run non-destructive tests and inspect diffs.
-- Must not edit production code to make tests pass. If a fix is needed, return it to Engineer.
-- Must not deploy or close a task without explicit human approval.
+### QA 與結案
+- 獨立檢查驗收條件與測試證據。
+- 可執行非破壞性測試並檢查 diff。
+- 不得編輯產品程式碼使測試通過。若需要修正，退回給工程師。
+- 未經人類明確核准，不得部署或結案任務。
 
-## 6. Definition of done
+## 6. 完成的定義
 
-A task is ready for closure only when:
-- All approved acceptance criteria have a pass/fail result.
-- Relevant automated tests have been run and results recorded.
-- Known failures, limitations, and deferred items are disclosed.
-- The final diff and affected files are summarized.
-- Database migrations, compatibility, security, and rollback implications are addressed when relevant.
-- Documentation is updated where required.
-- QA recommends pass or explains why it cannot.
-- The human explicitly approves closure.
+任務只有在以下情況才準備好結案：
+- 所有已核准的驗收條件都有通過/失敗結果。
+- 已執行相關自動化測試並記錄結果。
+- 揭露已知失敗、限制與延後項目。
+- 摘要最終 diff 與受影響檔案。
+- 視情況處理資料庫遷移、相容性、安全性與回滾影響。
+- 在需要處更新文件。
+- QA 建議通過或說明為何無法通過。
+- 人類明確核准結案。
 
-## 7. Engineering safety
+## 7. 工程安全
 
-- Prefer the smallest change that satisfies the approved scope.
-- Preserve existing conventions unless the approved design says otherwise.
-- Do not fabricate test results, command output, file contents, or external facts.
-- Do not expose secrets. Never copy credentials into task documents.
-- Before a command that can alter data, infrastructure, or external services, explain its effect and obtain approval if it is destructive, production-impacting, or irreversible.
-- Use repository-provided tooling and tests; state clearly when a check could not be run.
+- 優先採用滿足已核准範圍的最小變更。
+- 除非已核准的設計另有指示，否則保留現有慣例。
+- 不得捏造測試結果、命令輸出、檔案內容或外部事實。
+- 不得暴露機密。絕不將憑證複製到任務文件。
+- 在可變更資料、基礎設施或外部服務的命令之前，說明其影響；若具破壞性、影響生產或不可逆，則取得核准。
+- 使用儲存庫提供的工具與測試；清楚說明何時無法執行某項檢查。
 
-## 8. Task documentation
+## 8. 任務文件
 
-Each task lives under `docs/tasks/TASK-XXXX/` and uses the templates in
-`.opencode/templates/`. Do not overwrite approved documents. Create a new version
-or a clearly marked change proposal and link it in the approval log.
+每個任務位於 `docs/tasks/TASK-XXXX/` 下，並使用 `.opencode/templates/` 中的範本。不得覆寫已核准的文件。建立新版本或明確標示的變更提案，並在核准紀錄中建立連結。
 
-## 9. Communication format
+## 9. 溝通格式
 
-At the end of each phase, report:
-1. Task ID and current state.
-2. Work completed.
-3. Deliverables and versions.
-4. Decisions and assumptions.
-5. Open questions and risks.
-6. Recommended next step.
-7. Exact approval requested.
+在每個階段結束時，報告：
+1. 任務 ID 與目前狀態。
+2. 已完成的工作。
+3. 交付物與版本。
+4. 決策與假設。
+5. 開放問題與風險。
+6. 建議的下一步。
+7. 請求的確切核准。
 
-When waiting for approval, stop. Do not continue to the next gated phase.
+等待核准時，停止。不要繼續到下一個受關卡管制的階段。

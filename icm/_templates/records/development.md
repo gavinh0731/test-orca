@@ -1,40 +1,40 @@
-# Development Record - ORCA-XXX
+# 開發紀錄 - ORCA-XXX
 
-- Stage: 03_DEVELOPMENT
-- Based on plan: `plan.md` v1
-- Compiled by: {Coordinator or Engineer at stage close}
+- 階段：03_DEVELOPMENT
+- 依據計畫：`plan.md` v1
+- 編纂者：{階段關閉時的 Coordinator 或 Engineer}
 
-## 1. Summary
+## 1. 摘要
 
-{What changed in product code and why, bounded to the approved plan.}
+{產品程式碼有哪些變更及原因，範圍限於核准的計畫。}
 
-## 2. Files Changed
+## 2. 變更的檔案
 
-| File | Change | Task | Related component |
+| 檔案 | 變更 | 任務 | 相關元件 |
 |---|---|---|---|
 
-## 3. Task Index
+## 3. 任務索引
 
-| Task | Status | Implementer | Reviewer | Evidence |
+| 任務 | 狀態 | 實作者 | 審查者 | 證據 |
 |---|---|---|---|---|
 | TASK-001 | DONE | | | [TASK-001.md](tasks/TASK-001.md) |
 
-## 4. Checks Run
+## 4. 已執行的檢查
 
-| Check | Command / method | Actual result | Task |
+| 檢查 | 指令／方法 | 實際結果 | 任務 |
 |---|---|---|---|
 
-Do not mark unrun checks as passed.
+不要將未執行的檢查標記為通過。
 
-## 5. Code Review Results
+## 5. 程式碼審查結果
 
-| Task | Reviewer | Result | Findings |
+| 任務 | 審查者 | 結果 | 發現 |
 |---|---|---|---|
 
-The reviewer must differ from the implementer; details live in each Task `## Review`.
+審查者必須與實作者不同；細節見各任務的 `## Review`。
 
-## 6. Deviations, Limitations, Follow-ups
+## 6. 偏離、限制、後續事項
 
-- Deviations from approved plan: none / list with approval reference
-- Known limitations:
-- Follow-up Work Items:
+- 偏離核准計畫：無／列出並附核准參照
+- 已知限制：
+- 後續工作項目：

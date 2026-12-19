@@ -11,32 +11,32 @@ produces: []
 
 # {Process name}
 
-{One sentence: the movement, not the nouns.}
+{一句話：描述流動，而不是名詞。}
 
-## Input -> Movement -> Output
+## 輸入 -> 流動 -> 輸出
 
-{Three sentences.}
+{三句話。}
 
-## Why this shape
+## 為什麼是這個形狀
 
-{What would break if the obvious shortcut existed.}
+{如果存在顯而易見的捷徑，會有什麼崩壞。}
 
-## Steps
+## 步驟
 
-1. {Cite `index.html:NN`.}
+1. {引用 `index.html:NN`。}
 
-## If you change this
+## 如果你改動這個流程
 
-- **Hits:**
-- **Does not hit:**
+- **會影響：**
+- **不會影響：**
 
-## Surfaces
+## 介面
 
-| Surface | Role |
+| 介面 | 角色 |
 |---|---|
-| {who} | {role} |
+| {誰} | {角色} |
 
-## See
+## 參見
 
-- Components: {links}
-- Source: `index.html:NN`
+- 元件：{連結}
+- 原始碼：`index.html:NN`

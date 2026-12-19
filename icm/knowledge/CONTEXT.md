@@ -1,23 +1,23 @@
-# Knowledge Bundle - reusable technical knowledge
+# 知識包 - 可重複使用的技術知識
 
-One job: keep standards, rules and guidelines that are true across many Work Items so
-they are never copied into a Work Item. Work Item-specific facts (requirement, impact
-analysis of one change, decisions) stay in that Work Item.
+一項職責：保留適用於許多工作項目的標準、規則與指引，使它們
+絕不被複製到工作項目中。工作項目專屬的事實（需求、單一變更的影響
+分析、決定）留在該工作項目中。
 
-## Files
+## 檔案
 
-| File | Use when |
+| 檔案 | 使用時機 |
 |---|---|
-| [coding-standards.md](coding-standards.md) | writing or reviewing any change to `index.html` |
-| [architecture-rules.md](architecture-rules.md) | designing a change or checking whether it needs a gate |
-| [development-guidelines.md](development-guidelines.md) | implementing, reviewing, updating records/map |
-| [testing-standards.md](testing-standards.md) | planning or executing validation |
+| [coding-standards.md](coding-standards.md) | 撰寫或審查任何對 `index.html` 的變更 |
+| [architecture-rules.md](architecture-rules.md) | 設計變更或檢查是否需要關卡 |
+| [development-guidelines.md](development-guidelines.md) | 實作、審查、更新紀錄／系統地圖 |
+| [testing-standards.md](testing-standards.md) | 規劃或執行驗證 |
 
-## Rules for this shelf
+## 此層架的規則
 
-- Each note is stable guidance, dated and grounded in the real repository; cite
-  `index.html:NN` or the named workflow file when it states an observed convention.
-- Do not paste system descriptions from `../system-map/`; link the card instead.
-- If a rule changes, update its one home here; Work Items and agents link to it.
-- Add a new note only for reusable guidance that at least one real Work Item needs;
-  register it in this table.
+- 每篇筆記都是穩定指引，註明日期並以真實儲存庫為依據；當它陳述
+  觀察到的慣例時，引用 `index.html:NN` 或具名的工作流程檔案。
+- 不要貼上 `../system-map/` 的系統描述；改為連結該卡片。
+- 若規則變更，在此更新其唯一歸屬位置；工作項目與代理連結到這裡。
+- 僅為至少一個真實工作項目需要的可重複使用指引新增筆記；
+  在此表中登錄。

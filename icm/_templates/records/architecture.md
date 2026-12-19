@@ -1,45 +1,45 @@
-# Architecture - ORCA-XXX
+# 架構 - ORCA-XXX
 
-- Version: v1
-- Mode: FULL / LITE
-- Based on requirement: `requirement.md` (current version)
-- System map verified at: commit `{hash}`, date `{YYYY-MM-DD}`
+- 版本：v1
+- 模式：FULL / LITE
+- 依據需求：`requirement.md`（目前版本）
+- 系統地圖驗證於：commit `{hash}`，日期 `{YYYY-MM-DD}`
 
-## 1. Requirement Analysis
+## 1. 需求分析
 
-{Restate the problem and constraints in engineering terms; list ambiguities.}
+{以工程術語重述問題與限制；列出不明確之處。}
 
-## 2. Current System Behavior
+## 2. 目前系統行為
 
-{Relevant existing behavior with citations `index.html:NN`. Link System Map cards.}
+{相關的現有行為，附引用 `index.html:NN`。連結系統地圖卡片。}
 
-## 3. Impact Analysis
+## 3. 影響分析
 
-| Component (card) | Why affected | Change needed |
+| 元件（卡片） | 為何受影響 | 所需變更 |
 |---|---|---|
 | `{slug}` | | |
 
-- Interfaces affected:
-- Dependencies affected:
-- Processes affected:
-- Existing data/compatibility affected:
-- System Map files to update after implementation:
+- 受影響介面：
+- 受影響相依性：
+- 受影響流程：
+- 受影響既有資料／相容性：
+- 實作後需更新的系統地圖檔案：
 
-{LITE mode: sections 1-3 and a short 5 plus 6 are mandatory; full alternatives and
-long design may be omitted, and the omitted sections are named here.}
+{LITE 模式：第 1-3 節與簡短的第 5 節及第 6 節為必要；完整替代方案與
+長篇設計可省略，並在此指名省略的章節。}
 
-## 4. Solution Design
+## 4. 解決方案設計
 
-{Smallest design that satisfies the AC. Exact behavior, state/data, edge cases.}
+{能滿足驗收條件的最小設計。確切行為、狀態／資料、邊界情況。}
 
-## 5. Alternatives Considered
+## 5. 曾考慮的替代方案
 
-| Option | Pros | Cons | Decision |
+| 選項 | 優點 | 缺點 | 決定 |
 |---|---|---|---|
 
-## 6. Technical Review
+## 6. 技術審查
 
-- Risks and mitigations:
-- Test strategy (which checks from validation checklist):
-- Rollback / recovery:
-- Open questions:
+- 風險與緩解措施：
+- 測試策略（驗證清單中的哪些檢查）：
+- 回滾／復原：
+- 待解問題：

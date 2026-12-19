@@ -25,23 +25,23 @@ review_result: null
 
 ## Description
 
-{Bounded engineering work. Link the relevant part of `../plan.md` and approved design.}
+{有界的工程工作。連結 `../plan.md` 的相關部分與核准的設計。}
 
 ## Acceptance Criteria
 
-- [ ] **AC-1** Given ..., when ..., then ...
+- [ ] **AC-1** 給定 ...，當 ...，則 ...
 
 ## Progress
 
-Append-only checkpoints. Include date, agent, state and what the next agent needs.
+僅附加的檢查點。包含日期、代理、狀態，以及下一位代理需要的資訊。
 
 - YYYY-MM-DD | created by Planner | status TODO
 
 ## Result
 
-{Filled by the implementing Engineer before REVIEW: files changed, commands run and
-actual results, tests/checks, limitations, deviations.}
+{由實作的 Engineer 在 REVIEW 前填寫：變更的檔案、執行的指令與實際結果、
+測試／檢查、限制、偏離。}
 
 ## Review
 
-{Filled by a reviewer different from the implementer: reviewer, date, decision, findings.}
+{由與實作者不同的審查者填寫：審查者、日期、決定、發現。}

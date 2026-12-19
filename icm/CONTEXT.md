@@ -1,50 +1,42 @@
-# Orca ICM - the workspace in one screen
+# Orca ICM - 一螢幕看完的工作區
 
-Orca is an existing, single-file browser app (`../index.html`). This workspace manages
-changes to it. It is **not** a project-initiation, release, deployment or maintenance
-system: every new feature request and bug report is one Work Item that moves through
-only the stages it needs.
+Orca 是一個現有的單檔瀏覽器應用程式（`../index.html`）。此工作區管理對它的變更。它**不是**專案啟動、發佈、部署或維護系統：每個新功能請求與錯誤報告都是一個工作項目，只會經過它需要的階段。
 
-## The four forms in use
+## 使用的四種形式
 
-| Form | Home | Job |
+| 形式 | 位置 | 職責 |
 |---|---|---|
-| Pipeline | `pipeline/` | the four stage contracts, routing and exit conditions |
-| System map | `system-map/` | what the real Orca system is and what a change hits |
-| Record library | `work-items/` | one accumulating record per `ORCA-###` Work Item, with its Tasks |
-| Knowledge bundle | `knowledge/` | reusable standards and guidelines, never copied per item |
+| 流程 | `pipeline/` | 四個階段的契約、路由與退出條件 |
+| 系統地圖 | `system-map/` | 真實 Orca 系統是什麼，以及變更會影響什麼 |
+| 紀錄庫 | `work-items/` | 每個 `ORCA-###` 工作項目一份累積紀錄，包含其任務 |
+| 知識包 | `knowledge/` | 可重複使用的標準與指南，絕不按項目複製 |
 
-Umbrella and Context map are intentionally not built in this phase.
+Umbrella 與 Context 地圖在此階段刻意不建立。
 
-## How the layers map
+## 各層如何對應
 
-| Layer | Here |
+| 層 | 這裡 |
 |---|---|
-| Catalog (route only) | `AGENTS.md`, this file, every folder `CONTEXT.md`, `system-map/SYSTEM.md`, generated `_index*` |
-| Contract (one job each) | `pipeline/*/CONTEXT.md`, `agents/*.md`, record `CONTEXT.md` files |
-| Factory (stable across runs) | `_meta/`, `_templates/`, `_tools/`, `knowledge/`, pipeline rules, system-map cards |
-| Product (one run) | one `work-items/ORCA-###/` folder and its artifacts; generated `_index/` views |
+| Catalog（僅路由） | `AGENTS.md`、這個檔案、每個資料夾的 `CONTEXT.md`、`system-map/SYSTEM.md`、產生的 `_index*` |
+| Contract（各一項職責） | `pipeline/*/CONTEXT.md`、`agents/*.md`、紀錄的 `CONTEXT.md` 檔案 |
+| Factory（跨執行穩定） | `_meta/`、`_templates/`、`_tools/`、`knowledge/`、流程規則、系統地圖卡片 |
+| Product（一次執行） | 一個 `work-items/ORCA-###/` 資料夾及其產出物；產生的 `_index/` 檢視 |
 
-## Status lives on disk
+## 狀態存在磁碟上
 
-- A Work Item's status is the `status:` line in its `work-items/ORCA-###/CONTEXT.md`.
-- A Task's status is the `status:` line in its `work-items/ORCA-###/tasks/TASK-###.md`.
-- Generated indexes (`_index/`, `_index.md`) are rebuilt by `node _tools/work_index.mjs`
-  and `node _tools/index.mjs <folder>`; never edit them by hand.
-- A stage deliverable exists when its file exists in the Work Item folder; a human gate
-  exists only after its approval entry in `approval-log.md`.
+- 工作項目的狀態是其 `work-items/ORCA-###/CONTEXT.md` 中的 `status:` 行。
+- 任務的狀態是其 `work-items/ORCA-###/tasks/TASK-###.md` 中的 `status:` 行。
+- 產生的索引（`_index/`、`_index.md`）由 `node _tools/work_index.mjs` 與 `node _tools/index.mjs <folder>` 重建；絕不手動編輯它們。
+- 階段交付物在其檔案存在於工作項目資料夾時存在；人類關卡只在其核准項目進入 `approval-log.md` 後存在。
 
-## Two different workflows in this repository
+## 此儲存庫中的兩種不同工作流程
 
-The repository root has its own pre-existing `AGENTS.md` / `.opencode/` / `docs/tasks/`
-workflow. This `icm/` workspace is separate and self-contained; nothing in it changes
-those files. Agents working on a Work Item here follow `icm/AGENTS.md` and
-`icm/agents/CONTEXT.md`. Integration is an open decision in `DESIGN.md`.
+儲存庫根目錄有其既有的 `AGENTS.md` / `.opencode/` / `docs/tasks/` 工作流程。此 `icm/` 工作區是分開且自成一體的；其中沒有任何東西會變更那些檔案。在此處理工作項目的代理遵循 `icm/AGENTS.md` 與 `icm/agents/CONTEXT.md`。整合是 `DESIGN.md` 中的開放決策。
 
-## Commands (run from `icm/`)
+## 命令（從 `icm/` 執行）
 
-- `node _tools/work_index.mjs` - validate state and rebuild `_index/`
-- `node _tools/work_index.mjs --check` - validate only; exit 1 on a broken invariant
-- `node _tools/index.mjs work-items` - rebuild `work-items/_index.md`
-- `node _tools/links.mjs` - check every local link and contract input path
-- `node _tools/claim_task.mjs --help` - atomic Task claim, heartbeat, release
+- `node _tools/work_index.mjs` - 驗證狀態並重建 `_index/`
+- `node _tools/work_index.mjs --check` - 僅驗證；不變式破損時以 1 結束
+- `node _tools/index.mjs work-items` - 重建 `work-items/_index.md`
+- `node _tools/links.mjs` - 檢查每個本機連結與契約輸入路徑
+- `node _tools/claim_task.mjs --help` - 原子任務認領、心跳、釋放

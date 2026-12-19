@@ -1,56 +1,42 @@
-# 04_validation - independently verify and close
+# 04_validation - 獨立驗證並關閉
 
-One job: independently prove the completed development satisfies the approved
-requirement and did not break existing behavior, record defects, and prepare the
-closure evidence. QA never modifies product code to make a check pass.
+一項職責：獨立證明完成的開發滿足已核准需求且未破壞現有行為、記錄缺陷，並準備關閉證據。QA 絕不修改產品程式碼來讓檢查通過。
 
-## Inputs
+## 輸入
 
-- Working (this run): `../../_index/work-items.md` (find items in `VALIDATING`)
-- Working (this run): `../../work-items/{ORCA-ID}/CONTEXT.md`
-- Working (this run): `../../work-items/{ORCA-ID}/requirement.md`
-- Working (this run): `../../work-items/{ORCA-ID}/architecture.md` (when in route)
-- Working (this run): `../../work-items/{ORCA-ID}/plan.md`
-- Working (this run): `../../work-items/{ORCA-ID}/tasks/` (all Task results/reviews)
-- Working (this run): `../../work-items/{ORCA-ID}/development.md`
-- Working (this run): git diff of the implementation, and `../../../index.html`
-- Reference (every run): `references/manual-test-checklist.md`
-- Reference (every run): `../../knowledge/testing-standards.md`
-- Reference (every run): `../../system-map/CHANGE-IMPACT.md` for regression scope
+- 工作中（本次執行）：`../../_index/work-items.md`（尋找 `VALIDATING` 中的項目）
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/CONTEXT.md`
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/requirement.md`
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/architecture.md`（在路由中時）
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/plan.md`
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/tasks/`（所有任務結果/審查）
+- 工作中（本次執行）：`../../work-items/{ORCA-ID}/development.md`
+- 工作中（本次執行）：實作的 git diff，以及 `../../../index.html`
+- 參考（每次執行）：`references/manual-test-checklist.md`
+- 參考（每次執行）：`../../knowledge/testing-standards.md`
+- 參考（每次執行）：用於回歸範圍的 `../../system-map/CHANGE-IMPACT.md`
 
-Do NOT load: unrelated Work Items, whole system map, other stages' references.
+不要載入：無關的工作項目、整份系統地圖、其他階段的參考資料。
 
-Precondition: item `status: VALIDATING`, `current_stage: VALIDATION`, all Tasks
-`DONE`, `development.md` present. If not, stop and report; do not validate a partial
-item.
+前置條件：工作項目 `status: VALIDATING`、`current_stage: VALIDATION`、所有任務為 `DONE`、`development.md` 存在。若不符合，停止並回報；不要驗證未完成的項目。
 
-## Process
+## 流程
 
-1. Read the approved requirement and plan; list every Work Item `AC-n`.
-2. Inspect the actual diff; confirm files match approved scope and interfaces.
-3. Choose checks from `manual-test-checklist.md` and Task-level criteria; run safe,
-   relevant checks and record exact steps and observed results. Never claim an unrun
-   check passed; use `NOT TESTED` and explain.
-4. Map every AC to PASS / FAIL / BLOCKED / NOT TESTED with evidence.
-5. Record defects as `DEF-001`, ... with severity, reproduction, expected/actual,
-   related AC. Do not fix code yourself.
-6. Write `validation.md` from `_templates/records/validation.md` with a recommendation.
-7. If `FAIL`: set Work Item `current_stage: DEVELOPMENT`, `status: READY`,
-   `assignee: null`, append `QA_FAIL` to `stage-log.md`; Coordinator/Planner adds fix
-   Tasks (`kind: FIX`) referencing defect IDs. Validation does not restart architecture.
-   If `PASS` (or `CONDITIONAL PASS` with disclosed conditions): set `status: REVIEW`
-   (stage remains `VALIDATION`) and append `QA_PASS`; closure awaits human gate.
-8. Run `node _tools/work_index.mjs` and `node _tools/links.mjs`.
+1. 閱讀已核准的需求與計畫；列出每個工作項目 `AC-n`。
+2. 檢查實際 diff；確認檔案符合已核准範圍與介面。
+3. 從 `manual-test-checklist.md` 與任務層級條件選擇檢查；執行安全、相關的檢查並記錄確切步驟與觀察結果。絕不宣稱未執行的檢查通過；使用 `NOT TESTED` 並說明。
+4. 將每個 AC 對應到 PASS / FAIL / BLOCKED / NOT TESTED 並附證據。
+5. 將缺陷記錄為 `DEF-001`、...，包含嚴重度、重現方式、預期/實際、相關 AC。不要自行修正程式碼。
+6. 依 `_templates/records/validation.md` 撰寫 `validation.md`，並附上建議。
+7. 若為 `FAIL`：將工作項目設為 `current_stage: DEVELOPMENT`、`status: READY`、`assignee: null`，在 `stage-log.md` 附加 `QA_FAIL`；協調者/規劃者新增參照缺陷 ID 的修正任務（`kind: FIX`）。驗證不會重新啟動架構。若為 `PASS`（或揭露條件的 `CONDITIONAL PASS`）：將 `status: REVIEW`（階段維持 `VALIDATION`）並附加 `QA_PASS`；關閉等待人類關卡。
+8. 執行 `node _tools/work_index.mjs` 與 `node _tools/links.mjs`。
 
-## Outputs
+## 輸出
 
 - `../../work-items/{ORCA-ID}/validation.md`
-- defect records inside it
-- Work Item status/stage changes per above; `stage-log.md` entries
+- 其中的缺陷紀錄
+- 依上述的工作項目狀態/階段變更；`stage-log.md` 條目
 
-## Check
+## 檢查
 
-QA's own check: every AC has a result with evidence; every FAIL has a defect; the
-recommendation matches the results. Final check is human: `G3-CLOSURE ... APPROVED`
-naming `validation.md` v1 is recorded in `approval-log.md`; only then does Coordinator
-set `COMPLETED` / stage `DONE`. QA never closes the item or deploys anything.
+QA 自身的檢查：每個 AC 都有附證據的結果；每個 FAIL 都有缺陷；建議與結果相符。最終檢查為人類：具名 `validation.md` v1 的 `G3-CLOSURE ... APPROVED` 已記錄於 `approval-log.md`；唯有如此協調者才會設為 `COMPLETED` / 階段 `DONE`。QA 絕不關閉工作項目或部署任何東西。

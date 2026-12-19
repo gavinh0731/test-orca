@@ -1,31 +1,26 @@
-# Manual test checklist (baseline for Orca `index.html`)
+# 手動測試檢查清單（Orca `index.html` 基準）
 
-There is no automated test harness in this repository. These are reproducible manual
-checks for a desktop browser. Record browser, OS, step, expected and actual result in
-`validation.md`; mark anything not executed `NOT TESTED`.
+本儲存庫沒有自動化測試框架。這些是桌上型瀏覽器可重現的手動檢查。在 `validation.md` 記錄瀏覽器、OS、步驟、預期與實際結果；任何未執行的項目標記為 `NOT TESTED`。
 
-Run: open `index.html` in a browser (works from `file://`); open DevTools Console and
-Network. For deterministic finish checks either wait the full 25/5 minutes or use a
-separate local clock override that is never committed.
+執行：在瀏覽器中開啟 `index.html`（可從 `file://` 運作）；開啟 DevTools Console 與 Network。若要進行確定性的完成檢查，就等待完整的 25/5 分鐘，或使用一個絕不提交的獨立本機時鐘覆寫。
 
-| ID | Check | Expected |
+| ID | 檢查 | 預期 |
 |---|---|---|
-| `SMOKE-01` | Load page | Title `🍅 番茄鍾 · 今日待辦`; today's date; `25:00`; status `準備開始`; `今日完成 🍅 × 0`; empty-list message; no console errors |
-| `SMOKE-02` | Click 開始, then 暫停, then 繼續 / 重置 | Running shows `專注中…` and `⏸ 暫停`; tab title includes remaining time; pause shows `已暫停`/`▶ 繼續`; reset returns `25:00`/`準備開始` |
-| `SMOKE-03` | Switch 專注 / 休息 or 跳過 | Break shows `05:00`; accent/theme changes via `body[data-mode]`; switching stops a running timer |
-| `FINISH-01` | Let a focus session reach 0 | Focus count +1; current task `tomatoes` +1; toast offers `標記完成` when a current unfinished task exists; mode becomes break standby at `05:00`; title flashes; finish chime attempted |
-| `FINISH-02` | Let a break reach 0 | Returns to focus standby `25:00`; toast shown; focus count unchanged; title flashes |
-| `TODO-01` | Add, toggle, delete, clear-done, set/clear current task | List/stats/current-task label update; done text struck through; clear-done removes only done; selecting another task updates focus display |
-| `TODO-02` | Add text `<img src=x onerror=alert(1)>` | Rendered as literal text, no dialog, no HTML injection |
-| `TODO-03` | Delete current task or clear done containing current task | `currentId` clears when its task disappears |
-| `PERSIST-01` | Reload after task edits and focus count change | Tasks, `currentId`, `focusCount` restored from `localStorage['pomodoro-day-YYYY-MM-DD']` |
-| `PERSIST-02` | Put invalid JSON in the day key and reload | No crash; empty state starts (`loadState` fallback) |
-| `PERSIST-03` | Old/partial saved task object (missing `tomatoes`/fields) | List still renders; no exception; missing optional values behave as zero/absent |
-| `AUDIO-01` | Finish a session after a user gesture | WebAudio chime plays or is silently skipped without console error; no external audio request |
-| `THEME-01` | Desktop width >820px and narrow <=820px | Two-column layout on desktop; single column on narrow; no clipped controls |
-| `TITLE-01` | Running title and background-tab return | Title shows countdown while running and returns to default when idle; returning from background corrects remaining time from timestamps |
-| `REG-01` | Network panel and offline check | Zero external network requests; no console errors; no dependency added unless approved |
-| `DAY-01` | Day rollover behavior | Day key is computed at page load; reload on the next day starts a new budget. Midnight rollover without reload is not implemented unless the change addresses it |
+| `SMOKE-01` | 載入頁面 | 標題 `🍅 番茄鍾 · 今日待辦`；今日日期；`25:00`；狀態 `準備開始`；`今日完成 🍅 × 0`；空清單訊息；無 console 錯誤 |
+| `SMOKE-02` | 點擊 開始，然後 暫停，然後 繼續 / 重置 | 執行中顯示 `專注中…` 與 `⏸ 暫停`；分頁標題包含剩餘時間；暫停顯示 `已暫停`/`▶ 繼續`；重置回到 `25:00`/`準備開始` |
+| `SMOKE-03` | 切換 專注 / 休息 或 跳過 | 休息顯示 `05:00`；強調色/主題透過 `body[data-mode]` 變更；切換會停止執行中的計時器 |
+| `FINISH-01` | 讓專注時段到達 0 | 專注次數 +1；目前任務 `tomatoes` +1；存在目前未完成任務時，toast 提供 `標記完成`；模式變成休息待命於 `05:00`；標題閃爍；嘗試播放完成提示音 |
+| `FINISH-02` | 讓休息到達 0 | 回到專注待命 `25:00`；顯示 toast；專注次數不變；標題閃爍 |
+| `TODO-01` | 新增、切換、刪除、清除已完成、設定/清除目前任務 | 清單/統計/目前任務標籤更新；完成文字加上刪除線；清除已完成只移除已完成項目；選擇另一任務會更新專注顯示 |
+| `TODO-02` | 新增文字 `<img src=x onerror=alert(1)>` | 以字面文字呈現，沒有對話框，沒有 HTML 注入 |
+| `TODO-03` | 刪除目前任務或清除包含目前任務的已完成項目 | 當其任務消失時清除 `currentId` |
+| `PERSIST-01` | 在任務編輯與專注次數變更後重新載入 | 任務、`currentId`、`focusCount` 從 `localStorage['pomodoro-day-YYYY-MM-DD']` 還原 |
+| `PERSIST-02` | 在當日鍵放入無效 JSON 並重新載入 | 不當機；以空狀態啟動（`loadState` 備援） |
+| `PERSIST-03` | 舊的/不完整的已儲存任務物件（缺少 `tomatoes`/欄位） | 清單仍可呈現；沒有例外；缺少的選填值行為如零/不存在 |
+| `AUDIO-01` | 在使用者手勢後完成時段 | WebAudio 提示音播放或無聲略過且無 console 錯誤；沒有外部音訊請求 |
+| `THEME-01` | 桌面寬度 >820px 與窄幅 <=820px | 桌面為雙欄版面；窄幅為單欄；控制項沒有被裁切 |
+| `TITLE-01` | 執行中的標題與背景分頁返回 | 執行中標題顯示倒數，閒置時回到預設；從背景返回時依時間戳修正剩餘時間 |
+| `REG-01` | Network 面板與離線檢查 | 零外部網路請求；無 console 錯誤；除非已核准否則不新增依賴 |
+| `DAY-01` | 跨日行為 | 當日鍵在頁面載入時計算；隔日重新載入會開始新的額度。未重新載入的午夜跨日未實作，除非該變更處理此情況 |
 
-Use only the checks that apply to the approved change, plus `REG-01` and the baseline
-smoke checks. A changed component's card and `CHANGE-IMPACT.md` name the minimum set.
+只使用適用於已核准變更的檢查，加上 `REG-01` 與基準冒煙檢查。變更元件的卡片與 `CHANGE-IMPACT.md` 會指明最低必要集合。
