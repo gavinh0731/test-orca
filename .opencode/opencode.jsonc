@@ -1,0 +1,53 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // The Intake agent is the normal entry point.
+  "default_agent": "intake",
+
+  // Keep project-level configuration conservative. Add model/provider settings
+  // only after confirming the model IDs available in your OpenCode installation.
+  "agent": {
+    "intake": {
+      "description": "Primary coordinator: receives tasks, routes work, tracks approvals and workflow state.",
+      "mode": "primary",
+      "prompt": "{file:./.opencode/agents/intake.md}",
+      "temperature": 0.2,
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+    "system-analyst": {
+      "description": "Investigates requirements, existing behavior, dependencies and impact.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/system-analyst.md}",
+      "temperature": 0.1
+    },
+    "architect": {
+      "description": "Produces technical architecture, data/API design and implementation plans.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/architect.md}",
+      "temperature": 0.1
+    },
+    "engineer": {
+      "description": "Implements approved requirements and architecture, then reports evidence.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/engineer.md}",
+      "temperature": 0.1
+    },
+    "qa-closure": {
+      "description": "Independently validates acceptance criteria and prepares closure evidence.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/qa-closure.md}",
+      "temperature": 0.1
+    }
+  },
+
+  // These are conservative defaults, not a complete security boundary.
+  // Review tool names and permissions against your installed OpenCode version.
+  "permission": {
+    "edit": "ask",
+    "bash": "ask"
+  }
+}
