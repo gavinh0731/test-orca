@@ -3,6 +3,7 @@
 - 階段：03_DEVELOPMENT
 - 依據計畫：`plan.md` v1
 - 編纂者：{階段關閉時的 Coordinator 或 Engineer}
+- 代理模型：{agent_model}
 
 ## 1. 摘要
 

@@ -4,6 +4,7 @@
 - 模式：FULL / LITE
 - 依據需求：`requirement.md`（目前版本）
 - 系統地圖驗證於：commit `{hash}`，日期 `{YYYY-MM-DD}`
+- 代理模型：{agent_model}
 
 ## 1. 需求分析
 

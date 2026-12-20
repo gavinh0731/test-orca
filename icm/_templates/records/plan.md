@@ -3,6 +3,7 @@
 - 版本：v1
 - 依據：`requirement.md`、`architecture.md`（或架構略過時的略過紀錄）
 - 編製者：Planner
+- 代理模型：{agent_model}
 
 ## 1. 策略
 
