@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍅 番茄鍾 · 今日待辦</title>
+<style>
+  :root {
+    --accent: #d95030;
+    --accent-soft: #fdeee9;
+    --bg: #faf7f4;
+    --card: #ffffff;
+    --text: #26221f;
+    --muted: #8a8178;
+    --border: #ece4dc;
+    --ring-track: #f1e9e2;
+    --radius: 18px;
+    --shadow: 0 8px 30px rgba(80, 55, 35, 0.08);
+  }
+  body[data-mode="break"] {
+    --accent: #2e8b74;
+    --accent-soft: #e9f4f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 20px 90px;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.45; }
+
+  /* ===== 頂部 ===== */
+  .topbar {
+    max-width: 1080px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { font-size: 38px; line-height: 1; }
+  .brand h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.02em; }
+  .brand p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .hint { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+  /* ===== 主佈局：左右雙欄 ===== */
+  .layout {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+  }
+
+  /* ===== 左欄：番茄鍾 ===== */
+  .focus-panel { text-align: center; }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 22px;
+  }
+  .mode-switch button {
+    border: none;
+    background: transparent;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .mode-switch button.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+  .ring-wrap {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+  }
+  .ring-wrap svg { width: 100%; height: 100%; display: block; }
+  #ringProgress {
+    stroke: var(--accent);
+    transition: stroke-dashoffset 0.12s linear, stroke 0.3s;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+  .time-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: none;
+  }
+  #timeText {
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  #statusText { color: var(--muted); font-size: 14px; }
+  #currentTask {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    min-height: 24px;
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #currentTask.done { color: var(--muted); text-decoration: line-through; }
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 34px;
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 132px;
+    transition: filter 0.15s, background 0.3s;
+  }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--muted); }
+  #focusCount { margin-top: 20px; color: var(--muted); font-size: 15px; }
+
+  /* ===== 右欄：待辦 ===== */
+  .todo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .todo-head h2 { font-size: 19px; font-weight: 700; }
+  #statsText { color: var(--muted); font-size: 13px; }
+  #addForm { display: flex; gap: 10px; margin-bottom: 18px; }
+  #taskInput {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  #taskInput:focus { border-color: var(--accent); background: #fff; }
+  .btn-add {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: filter 0.15s, background 0.3s;
+  }
+  .btn-add:hover { filter: brightness(1.07); }
+  #taskList { list-style: none; }
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    transition: background 0.15s;
+  }
+  .task:hover { background: var(--bg); }
+  .task.current { background: var(--accent-soft); }
+  .play-btn {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .play-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .task.current .play-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .task-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .task-main input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .task-text {
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .task.done .task-text { color: var(--muted); text-decoration: line-through; }
+  .tomato-count {
+    flex: none;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .del-btn {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    border-radius: 8px;
+    opacity: 0.35;
+    transition: all 0.15s;
+  }
+  .task:hover .del-btn { opacity: 1; }
+  .del-btn:hover { color: #c0392b; background: #fdecea; }
+  #emptyState {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 26px 0 10px;
+  }
+  .todo-foot { margin-top: 14px; text-align: right; }
+  .btn-clear {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+  .btn-clear:hover:not(:disabled) { color: var(--text); text-decoration: underline; }
+
+  /* ===== Toast 提示 ===== */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 18px);
+    background: #2b2420;
+    color: #fff;
+    border-radius: 14px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    max-width: calc(100vw - 32px);
+    z-index: 50;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #toastAction {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  #toastClose {
+    background: transparent;
+    border: none;
+    color: #b8ada2;
+    font-size: 15px;
+    padding: 2px 4px;
+  }
+
+  /* ===== 響應式：手機單欄 ===== */
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    .hint { display: none; }
+    body { padding: 20px 14px 90px; }
+    .panel { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body data-mode="focus">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🍅</span>
+    <div>
+      <h1>番茄鍾 · 今日待辦</h1>
+      <p id="dateText"></p>
+    </div>
+  </div>
+  <p class="hint">專注 25 分鐘 · 休息 5 分鐘</p>
+</header>
+
+<main class="layout">
+
+  <!-- 左欄：番茄鍾 -->
+  <section class="panel focus-panel">
+    <div class="mode-switch">
+      <button type="button" id="modeFocusBtn" class="active">專注</button>
+      <button type="button" id="modeBreakBtn">休息</button>
+    </div>
+
+    <div class="ring-wrap">
+      <svg viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="104" fill="none" stroke="#f1e9e2" stroke-width="10"></circle>
+        <circle id="ringProgress" cx="120" cy="120" r="104" fill="none" stroke-width="10" stroke-linecap="round"></circle>
+      </svg>
+      <div class="time-overlay">
+        <div id="timeText">25:00</div>
+        <div id="statusText">準備開始</div>
+      </div>
+    </div>
+
+    <p id="currentTask">當前任務：自由專注</p>
+
+    <div class="controls">
+      <button type="button" id="resetBtn" class="btn-ghost">⟲ 重置</button>
+      <button type="button" id="toggleBtn" class="btn-primary">▶ 開始</button>
+      <button type="button" id="skipBtn" class="btn-ghost">跳過 ⏭</button>
+    </div>
+
+    <p id="focusCount">今日完成 🍅 × 0</p>
+  </section>
+
+  <!-- 右欄：今日待辦 -->
+  <section class="panel todo-panel">
+    <div class="todo-head">
+      <h2>今日待辦</h2>
+      <span id="statsText">已完成 0 / 0</span>
+    </div>
+
+    <form id="addForm">
+      <input id="taskInput" type="text" placeholder="新增一項今天要做的事…" autocomplete="off" maxlength="100">
+      <button type="submit" class="btn-add">新增</button>
+    </form>
+
+    <ul id="taskList"></ul>
+    <p id="emptyState">清單是空的，寫下第一件事開始今天吧。</p>
+
+    <div class="todo-foot">
+      <button type="button" id="clearDoneBtn" class="btn-clear">清除已完成</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div id="toast">
+  <span id="toastMsg"></span>
+  <button type="button" id="toastAction" style="display:none"></button>
+  <button type="button" id="toastClose">✕</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var FOCUS_MS = 25 * 60 * 1000;
+  var BREAK_MS = 5 * 60 * 1000;
+  var DEFAULT_TITLE = '🍅 番茄鍾 · 今日待辦';
+  var RING_R = 104;
+  var RING_C = 2 * Math.PI * RING_R;
+
+  function todayKey() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  var STORAGE_KEY = 'pomodoro-day-' + todayKey();
+
+  // ===== DOM refs =====
+  var $ = function (id) { return document.getElementById(id); };
+  var timeText = $('timeText');
+  var statusText = $('statusText');
+  var ringProgress = $('ringProgress');
+  var toggleBtn = $('toggleBtn');
+  var resetBtn = $('resetBtn');
+  var skipBtn = $('skipBtn');
+  var modeFocusBtn = $('modeFocusBtn');
+  var modeBreakBtn = $('modeBreakBtn');
+  var currentTaskEl = $('currentTask');
+  var focusCountEl = $('focusCount');
+  var taskListEl = $('taskList');
+  var taskInput = $('taskInput');
+  var addForm = $('addForm');
+  var statsText = $('statsText');
+  var emptyState = $('emptyState');
+  var clearDoneBtn = $('clearDoneBtn');
+  var toastEl = $('toast');
+  var toastMsgEl = $('toastMsg');
+  var toastActionBtn = $('toastAction');
+  var toastCloseBtn = $('toastClose');
+
+  ringProgress.style.strokeDasharray = String(RING_C);
+  ringProgress.style.strokeDashoffset = '0';
+
+  // ===== 狀態 =====
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.tasks)) {
+          return {
+            tasks: parsed.tasks,
+            currentId: parsed.currentId != null ? String(parsed.currentId) : null,
+            focusCount: parsed.focusCount || 0
+          };
+        }
+      }
+    } catch (e) { /* 忽略損壞資料，以空狀態開始 */ }
+    return { tasks: [], currentId: null, focusCount: 0 };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 儲存失敗不中斷使用 */ }
+  }
+
+  var state = loadState();
+  var mode = 'focus';               // 'focus' | 'break'
+  var remainingMs = FOCUS_MS;
+  var endAt = null;                 // 結束時間戳，計時以時間戳為準
+  var timerId = null;
+  var running = false;
+  var flashId = null;
+  var flashing = false;
+  var toastTimer = null;
+  var toastCallback = null;
+
+  function totalMs() { return mode === 'focus' ? FOCUS_MS : BREAK_MS; }
+
+  function fmt(ms) {
+    var totalSec = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(totalSec / 60);
+    var s = totalSec % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  // ===== 日期 =====
+  (function renderDate() {
+    var now = new Date();
+    var weekdays = '日一二三四五六';
+    $('dateText').textContent =
+      now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() +
+      ' 日　星期' + weekdays.charAt(now.getDay());
+  })();
+
+  // ===== 標題 =====
+  function updateTitle() {
+    if (flashing) return;
+    if (running) {
+      document.title = '（' + fmt(remainingMs) + '）' + (mode === 'focus' ? '專注中' : '休息中') + ' · 番茄鍾';
+    } else {
+      document.title = DEFAULT_TITLE;
+    }
+  }
+  function startFlash(msg) {
+    stopFlash();
+    flashing = true;
+    var on = true;
+    document.title = msg;
+    flashId = setInterval(function () {
+      on = !on;
+      document.title = on ? msg : DEFAULT_TITLE;
+    }, 900);
+  }
+  function stopFlash() {
+    if (flashId) { clearInterval(flashId); flashId = null; }
+    flashing = false;
+    updateTitle();
+  }
+
+  // ===== 音效（WebAudio 即時合成，無外部檔案） =====
+  var audioCtx = null;
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) { /* 無音效時靜默 */ }
+  }
+  function playFinishSound() {
+    ensureAudio();
+    if (!audioCtx) return;
+    var notes = [880, 880, 1174.66];
+    notes.forEach(function (freq, i) {
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      var t = audioCtx.currentTime + i * 0.22;
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.25, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.22);
+    });
+  }
+
+  // ===== Toast =====
+  function showToast(msg, action) {
+    toastMsgEl.textContent = msg;
+    if (action) {
+      toastActionBtn.textContent = action.label;
+      toastActionBtn.style.display = '';
+      toastCallback = action.fn;
+    } else {
+      toastActionBtn.style.display = 'none';
+      toastCallback = null;
+    }
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 9000);
+  }
+  function hideToast() {
+    toastEl.classList.remove('show');
+    clearTimeout(toastTimer);
+    toastCallback = null;
+  }
+  toastCloseBtn.addEventListener('click', hideToast);
+  toastActionBtn.addEventListener('click', function () {
+    var cb = toastCallback;
+    hideToast();
+    if (cb) cb();
+  });
+
+  // ===== 番茄鍾 =====
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  function updateUI() {
+    timeText.textContent = fmt(remainingMs);
+    var ratio = totalMs() > 0 ? remainingMs / totalMs() : 0;
+    ringProgress.style.strokeDashoffset = String(RING_C * (1 - ratio));
+
+    if (running) {
+      statusText.textContent = mode === 'focus' ? '專注中…' : '休息中…';
+      toggleBtn.textContent = '⏸ 暫停';
+    } else {
+      statusText.textContent = remainingMs < totalMs() ? '已暫停' : '準備開始';
+      toggleBtn.textContent = remainingMs < totalMs() ? '▶ 繼續' : '▶ 開始';
+    }
+    modeFocusBtn.classList.toggle('active', mode === 'focus');
+    modeBreakBtn.classList.toggle('active', mode === 'break');
+    updateTitle();
+  }
+
+  function tick() {
+    remainingMs = endAt - Date.now();
+    if (remainingMs <= 0) {
+      remainingMs = 0;
+      finish();
+      return;
+    }
+    updateUI();
+  }
+
+  function startPause() {
+    if (running) {
+      remainingMs = Math.max(0, endAt - Date.now());
+      stopTimer();
+      running = false;
+    } else {
+      ensureAudio();
+      stopFlash();
+      if (remainingMs <= 0) remainingMs = totalMs();
+      endAt = Date.now() + remainingMs;
+      running = true;
+      stopTimer();
+      timerId = setInterval(tick, 100);
+    }
+    updateUI();
+  }
+
+  function setMode(nextMode) {
+    stopTimer();
+    running = false;
+    stopFlash();
+    mode = nextMode;
+    document.body.dataset.mode = nextMode;
+    remainingMs = totalMs();
+    updateUI();
+  }
+
+  function reset() {
+    stopTimer();
+    running = false;
+    stopFlash();
+    remainingMs = totalMs();
+    updateUI();
+  }
+
+  function skip() {
+    setMode(mode === 'focus' ? 'break' : 'focus');
+  }
+
+  function finish() {
+    stopTimer();
+    running = false;
+    playFinishSound();
+
+    if (mode === 'focus') {
+      state.focusCount += 1;
+      var task = getTask(state.currentId);
+      if (task) task.tomatoes = (task.tomatoes || 0) + 1;
+      saveState();
+      renderTasks();
+      renderFocusCount();
+
+      var msg = task
+        ? '🍅 專注完成！已為「' + task.text + '」記錄 1 顆番茄'
+        : '🍅 專注完成！休息一下吧';
+      var action = null;
+      if (task && !task.done) {
+        var doneTask = task;
+        action = {
+          label: '標記完成',
+          fn: function () {
+            doneTask.done = true;
+            saveState();
+            renderTasks();
+          }
+        };
+      }
+      setMode('break');              // 停在休息待命，等手動按開始
+      startFlash('🍅 休息一下！');
+      showToast(msg, action);
+    } else {
+      setMode('focus');              // 停在專注待命，等手動按開始
+      startFlash('🍅 開始專注！');
+      showToast('⏰ 休息結束，準備專注吧！', null);
+    }
+    updateUI();
+  }
+
+  toggleBtn.addEventListener('click', startPause);
+  resetBtn.addEventListener('click', reset);
+  skipBtn.addEventListener('click', skip);
+  modeFocusBtn.addEventListener('click', function () { setMode('focus'); });
+  modeBreakBtn.addEventListener('click', function () { setMode('break'); });
+
+  // 分頁切回前台時立即刷新（後台 interval 會被節流，靠時間戳校正）
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && running) tick();
+  });
+
+  // ===== 待辦 =====
+  function newId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function getTask(id) {
+    if (id == null) return null;
+    for (var i = 0; i < state.tasks.length; i++) {
+      if (String(state.tasks[i].id) === String(id)) return state.tasks[i];
+    }
+    return null;
+  }
+
+  function renderFocusCount() {
+    focusCountEl.textContent = '今日完成 🍅 × ' + state.focusCount;
+  }
+
+  function renderCurrent() {
+    var task = getTask(state.currentId);
+    if (task) {
+      currentTaskEl.textContent = '當前任務：' + task.text;
+      currentTaskEl.classList.toggle('done', !!task.done);
+    } else {
+      currentTaskEl.textContent = '當前任務：自由專注（在右側點 ▶ 設定）';
+      currentTaskEl.classList.remove('done');
+    }
+  }
+
+  function renderTasks() {
+    taskListEl.innerHTML = '';
+    var doneCount = 0;
+
+    state.tasks.forEach(function (task) {
+      if (task.done) doneCount += 1;
+      var isCurrent = state.currentId != null && String(state.currentId) === String(task.id);
+
+      var li = document.createElement('li');
+      li.className = 'task' + (task.done ? ' done' : '') + (isCurrent ? ' current' : '');
+      li.dataset.id = String(task.id);
+
+      var tomatoHtml = task.tomatoes > 0
+        ? '<span class="tomato-count">🍅×' + task.tomatoes + '</span>'
+        : '';
+
+      li.innerHTML =
+        '<button type="button" class="play-btn" data-action="current" title="' +
+          (isCurrent ? '取消當前任務' : '設為當前任務') + '">' + (isCurrent ? '●' : '▶') + '</button>' +
+        '<label class="task-main">' +
+          '<input type="checkbox" data-action="toggle"' + (task.done ? ' checked' : '') + '>' +
+          '<span class="task-text"></span>' +
+        '</label>' +
+        tomatoHtml +
+        '<button type="button" class="del-btn" data-action="delete" title="刪除">✕</button>';
+
+      // 文字用 textContent 填入，避免 HTML 注入
+      li.querySelector('.task-text').textContent = task.text;
+      taskListEl.appendChild(li);
+    });
+
+    emptyState.style.display = state.tasks.length === 0 ? 'block' : 'none';
+    statsText.textContent = '已完成 ' + doneCount + ' / ' + state.tasks.length;
+    clearDoneBtn.disabled = doneCount === 0;
+    renderCurrent();
+  }
+
+  function handleTaskAction(action, id) {
+    var task = getTask(id);
+    if (action === 'current') {
+      state.currentId = (state.currentId === String(id)) ? null : String(id);
+      saveState();
+      renderTasks();
+    } else if (action === 'delete') {
+      state.tasks = state.tasks.filter(function (t) { return String(t.id) !== String(id); });
+      if (state.currentId === String(id)) state.currentId = null;
+      saveState();
+      renderTasks();
+    } else if (action === 'toggle' && task) {
+      task.done = !task.done;
+      saveState();
+      renderTasks();
+    }
+  }
+
+  taskListEl.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-action]');
+    if (!el) return;
+    var action = el.dataset.action;
+    if (action !== 'current' && action !== 'delete') return; // checkbox 的勾選由 change 處理
+    var li = el.closest('li');
+    if (li) handleTaskAction(action, li.dataset.id);
+  });
+
+  taskListEl.addEventListener('change', function (e) {
+    var input = e.target.closest('input[data-action="toggle"]');
+    if (!input) return;
+    var li = input.closest('li');
+    if (!li) return;
+    var task = getTask(li.dataset.id);
+    if (task) {
+      task.done = input.checked;
+      saveState();
+      renderTasks();
+    }
+  });
+
+  addForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = taskInput.value.trim();
+    if (!text) return;
+    state.tasks.push({ id: newId(), text: text, done: false, tomatoes: 0 });
+    taskInput.value = '';
+    saveState();
+    renderTasks();
+    taskInput.focus();
+  });
+
+  clearDoneBtn.addEventListener('click', function () {
+    state.tasks = state.tasks.filter(function (t) { return !t.done; });
+    if (state.currentId != null && !getTask(state.currentId)) state.currentId = null;
+    saveState();
+    renderTasks();
+  });
+
+  // ===== 初始化 =====
+  document.body.dataset.mode = 'focus';
+  renderTasks();
+  renderFocusCount();
+  updateUI();
+})();
+</script>
+</body>
+</html>
+
