@@ -99,21 +99,26 @@ orca/PROJECT/knowledge/README.md
 每個需求建立獨立資料夾：
 
 orca/
-└── REQ-###/
-    └── TASK-###/
-        ├── 01_design.md
-        └── 02_implement.md
+└── WORKS/
+    └── REQ-###/
+        └── TASK-###/
+            ├── 01_design.md
+            └── 02_implement.md
 
 REQ-### 與 TASK-### 使用遞增編號，不覆蓋既有紀錄。
 
 ## 6. Worker Assignment
 
-使用既有模型配置：
+使用指定的模型配置以下角色：
 
 - Architect：架構設計與必要的影響分析。
+  - Model：nvidia/qwen/qwen4-35b-a3b
 - Planner：需求分析、Knowledge Base 文件選擇、Task 拆解與 Worker 分派。
+  - Model：nvidia/qwen/qwen4-35b-a3b
 - Engineer：核心實作。
+  - Model：nvidia/qwen/qwen4-35b-a3b
 - QA：測試與驗證。
+  - Model：nvidia/qwen/qwen4-35b-a3b
 
 依照 Task 的實際工作內容指派 Worker，不要讓所有 Worker 都參與每個 Task。
 
