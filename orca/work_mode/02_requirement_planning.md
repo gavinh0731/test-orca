@@ -76,13 +76,13 @@ orca/PROJECT/knowledge/README.md
 
 - 僅進行設計。
 - 不修改程式碼。
-- 產出 `01_design.md`。
+- 產出 `01_design.md`，格式依 `orca/templates/01_design.md`。
 
 ### Phase 2 — Core Implementation
 
 - 依照 `01_design.md` 實作。
 - 不擅自擴大修改範圍。
-- 產出 `02_implement.md`。
+- 產出 `02_implement.md`，格式依 `orca/templates/02_implement.md`。
 
 ### Phase 3 — Testing & Validation
 
@@ -112,13 +112,9 @@ REQ-### 與 TASK-### 使用遞增編號，不覆蓋既有紀錄。
 使用指定的模型配置以下角色：
 
 - Architect：架構設計與必要的影響分析。
-  - Model：nvidia/qwen/qwen4-35b-a3b
 - Planner：需求分析、Knowledge Base 文件選擇、Task 拆解與 Worker 分派。
-  - Model：nvidia/qwen/qwen4-35b-a3b
 - Engineer：核心實作。
-  - Model：nvidia/qwen/qwen4-35b-a3b
 - QA：測試與驗證。
-  - Model：nvidia/qwen/qwen4-35b-a3b
 
 依照 Task 的實際工作內容指派 Worker，不要讓所有 Worker 都參與每個 Task。
 
