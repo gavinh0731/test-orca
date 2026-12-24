@@ -3,7 +3,7 @@
 > 使用方式：複製本模板至 `orca/WORKS/REQ-###/TASK-###/02_implement.md`，替換所有 `<...>` 佔位內容。
 > 實作必須依 `01_design.md` 執行，不得擅自擴大修改範圍。
 
-- 模型：&lt;使用的Agent 模型&gt;
+- 模型：&lt;Agent使用的模型&gt;
 
 ## 1. 實作摘要
 
