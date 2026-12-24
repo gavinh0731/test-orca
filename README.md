@@ -9,4 +9,10 @@
 
 ## 調整 Agent 使用的 Model
 
-+ 修改 `orca/work_mode/02_requirement_planning.md` 的 `## 6. Worker Assignment`
+### Claude Code
++ 修改 `CLAUDE.md` 的 `## Worker Assignment`
+
+### OpenCode
++ 查詢 OpenCode 支援的模型ID
+`opencode models`
++ 修改 `AGENTS.md` 的 `## Worker Assignment`
