@@ -1,7 +1,5 @@
 # Orca ADE — Architecture Maintenance Mode
 
-/orchestration
-
 ## Objective
 
 根據已完成並通過驗證的需求變更，檢查現有 System Knowledge Base 是否需要更新。
