@@ -10,7 +10,7 @@
 ## 調整 Agent 使用的 Model
 
 ### Claude Code
-+ 修改 `CLAUDE.md` 的 `## Worker Assignment`
++ 修改 `.claude/agents` 的 `model:`
 
 ### OpenCode
 + 查詢 OpenCode 支援的模型ID
