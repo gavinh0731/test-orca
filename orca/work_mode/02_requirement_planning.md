@@ -116,15 +116,22 @@ REQ-### 與 TASK-### 使用遞增編號，不覆蓋既有紀錄。
 
 依照 Task 的實際工作內容指派 Worker，不要讓所有 Worker 都參與每個 Task。
 
-### Subagent 調度規則（Claude Code）
+### Subagent 調度規則
 
-Subagent 模型由 `.claude/agents/<name>.md` 的 frontmatter `model:` 決定，不得在主流程另行指定模型覆蓋。Planner 無 subagent 定義檔，其模型跟隨當前 Session。
+Subagent 模型由所屬工具的 agent 定義檔 frontmatter `model:` 決定，不得在主流程另行指定模型覆蓋：
 
-- **Planner**：無獨立 subagent 定義檔。若收到「需求：」提示詞，**當前 Session 的角色就是 Planner**，模型與目前使用的 Session 一樣（`/model` 所選）。需求分析、Knowledge Base 選擇、Task 拆解一律由主流程執行，**不另開 subagent**（避免重複搬運整份需求與知識庫）。
-- **Architect（opus）**：僅當影響等級為 L1 或 L2 時，以 `Agent(subagent_type: "architect")` 開啟，只傳入受影響範圍摘要與相關 Knowledge Base 文件，不傳入整個 Repository。L0 不開啟。
-- **Engineer（sonnet）**：每個 TASK 的 Phase 2，以 `Agent(subagent_type: "engineer")` 開啟，只傳入該 TASK 的 `01_design.md` 路徑。
-- **QA（haiku）**：每個 TASK 的 Phase 3，以 `Agent(subagent_type: "qa")` 開啟，只傳入 `01_design.md`、`02_implement.md` 與完成條件。
-- **Log Analyst（haiku）**：日誌查詢與大數據量分析。判斷標準：**預計讀取內容超過數千 tokens（log、大型命令輸出、大量資料）時，一律以 `Agent(subagent_type: "log-analyst")` 開啟**，只傳入 log 路徑、過濾條件與查詢目標，由 subagent 自行讀取，只回傳摘要結論。預計讀取量少於數千 tokens 時，直接在主流程用 Read / Bash 處理，不另開 subagent。
+- Claude Code：`.claude/agents/<name>.md`（模型用 `opus` / `sonnet` / `haiku` 等 tier 別名）
+- OpenCode：`.opencode/agents/<name>.md`（模型用 `9router/opus` 等完整 ID，可經 `opencode models` 查詢）
+
+兩份定義檔的角色職責（內文）必須保持同步，修改其一時須同步另一份。
+
+呼叫語法：Claude Code 用 `Agent(subagent_type: "<name>")`；OpenCode 用 subagent 工具啟動 `<name>`。
+
+- **Planner**：規劃工作不另開 subagent（避免重複搬運整份需求與知識庫）。Claude Code：收到「需求：」提示詞時，**當前 Session 的角色就是 Planner**，模型與目前使用的 Session 一樣（`/model` 所選）。OpenCode：切換至 `planner` 主要 agent（模型由 `.opencode/agents/planner.md` 定義）。需求分析、Knowledge Base 選擇、Task 拆解一律由主流程執行。
+- **Architect（opus）**：僅當影響等級為 L1 或 L2 時開啟，只傳入受影響範圍摘要與相關 Knowledge Base 文件，不傳入整個 Repository。L0 不開啟。
+- **Engineer（sonnet）**：每個 TASK 的 Phase 2，只傳入該 TASK 的 `01_design.md` 路徑。
+- **QA（haiku）**：每個 TASK 的 Phase 3，只傳入 `01_design.md`、`02_implement.md` 與完成條件。
+- **Log Analyst（haiku）**：日誌查詢與大數據量分析。判斷標準：**預計讀取內容超過數千 tokens（log、大型命令輸出、大量資料）時，一律開啟**，只傳入 log 路徑、過濾條件與查詢目標，由 subagent 自行讀取，只回傳摘要結論。預計讀取量少於數千 tokens 時，直接在主流程用 Read / Bash 處理，不另開 subagent。
 
 Token 最小化原則：
 

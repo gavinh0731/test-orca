@@ -15,4 +15,5 @@
 ### OpenCode
 + 查詢 OpenCode 支援的模型ID
 `opencode models`
-+ 修改 `AGENTS.md` 的 `## Worker Assignment`
++ 修改 `.opencode/agents/<name>.md` 的 `model:`
++ 與 `AGENTS.md` 的 `## Worker Assignment`、`.claude/agents/` 保持同步
